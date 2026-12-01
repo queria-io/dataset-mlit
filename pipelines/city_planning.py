@@ -18,6 +18,7 @@ import re
 import shutil
 import zipfile
 from pathlib import Path
+from urllib.parse import urljoin
 
 from pipelines.sources import REQUEST_TIMEOUT, USER_AGENT, SourceFiles
 from shared.fetch import fetch
@@ -27,7 +28,6 @@ logger = logging.getLogger("pipelines")
 # 利用条件のページ。同意のチェックを入れるとダウンロードのページに進む
 TERMS_URL = "https://www.mlit.go.jp/toshi/tosiko/toshi_tosiko_tk_000087.html"
 PAGE_URL = "https://www.mlit.go.jp/toshi/tosiko/toshi_tosiko_tk_000182.html"
-BASE_URL = "https://www.mlit.go.jp"
 
 DATA_DIR = Path("data/city_planning")
 ZIP_DIR = DATA_DIR / "zip"
@@ -41,7 +41,8 @@ PREFECTURES = [
     "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県",
 ]  # fmt: skip
 
-GEOJSON_NAME = re.compile(r"(\d{5})_([a-z]+)\.geojson$")
+# zip の中のパスの末尾のファイル名。種類の部分が英小文字でない名前は、展開せずに止める
+GEOJSON_NAME = re.compile(r"(?:^|/)(\d{5}_[a-z]+\.geojson)$")
 
 
 def geojson_urls(page: str) -> dict[str, str]:
@@ -55,7 +56,7 @@ def geojson_urls(page: str) -> dict[str, str]:
         names = [name for name in PREFECTURES if re.search(rf"(^|\s){name}(\s|$)", text)]
         links = re.findall(r'href="([^"]+\.zip)"', row)
         if len(names) == 1 and len(links) == 3:
-            urls[names[0]] = BASE_URL + links[2] if links[2].startswith("/") else links[2]
+            urls[names[0]] = urljoin(PAGE_URL, html.unescape(links[2]))
     missing = [name for name in PREFECTURES if name not in urls]
     if missing:
         raise RuntimeError(f"都市計画決定 GIS: GeoJSON のリンクが見つからない都道府県 {missing}")
@@ -65,8 +66,11 @@ def geojson_urls(page: str) -> dict[str, str]:
 def download_city_planning() -> None:
     page = fetch(PAGE_URL, user_agent=USER_AGENT, timeout=REQUEST_TIMEOUT).decode("utf-8")
     sources = SourceFiles("city_planning", {"prefecture_code": "VARCHAR", "prefecture_name": "VARCHAR"}, interval=1.0)
-    for index, (name, url) in enumerate(geojson_urls(page).items(), start=1):
+    urls = geojson_urls(page)
+    # 都道府県コードはページの表の並びではなく、都道府県名から決める
+    for index, name in enumerate(PREFECTURES, start=1):
         code = f"{index:02d}"
+        url = urls[name]
         sources.fetch(url, ZIP_DIR / f"{code}.zip", page_url=PAGE_URL, prefecture_code=code, prefecture_name=name)
     sources.write()
 
@@ -80,12 +84,14 @@ def extract_city_planning() -> None:
         count = 0
         with zipfile.ZipFile(ZIP_DIR / f"{row['prefecture_code']}.zip") as archive:
             for info in archive.infolist():
-                match = GEOJSON_NAME.search(info.filename)
-                if info.is_dir() or not match:
+                if info.is_dir() or not info.filename.lower().endswith(".geojson"):
                     continue
-                target = destination / match.group(0)
+                match = GEOJSON_NAME.search(info.filename)
+                if not match:
+                    raise RuntimeError(f"{row['url']}: 名前が <市区町村コード>_<種類>.geojson でない GeoJSON {info.filename}")
+                target = destination / match.group(1)
                 if target.exists():
-                    raise RuntimeError(f"{row['url']}: 同じ名前の GeoJSON が 2 つある {match.group(0)}")
+                    raise RuntimeError(f"{row['url']}: 同じ名前の GeoJSON が 2 つある {match.group(1)}")
                 with archive.open(info) as source, target.open("wb") as sink:
                     shutil.copyfileobj(source, sink)
                 count += 1
