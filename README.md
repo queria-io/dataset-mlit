@@ -31,7 +31,7 @@
 - 入札結果: 局ごとに列の並びと見出しが少しずつ違う Excel を、1 行 = 案件 × 入札業者の 1 つのテーブルにまとめています。和暦や Excel のシリアル値の日付を日付型にし、入札額の欄の「辞退」「無効」などの文字を状態の列に分けています。業者名は元の表記のままです
 - 国土交通白書: PDF からページごとに文字を取り出し、NFKC で正規化しています。文字コードの対応表が無いフォントの文字は、Adobe-Japan1 の CID とみなして文字に戻しています。図や写真は取り込んでいません
 - 計画・通知等: 国土交通白書と同じ方法でページごとに文字を取り出しています
-- 都市計画決定 GIS データ: 市区町村・種類ごとの GeoJSON を 1 つのテーブルにまとめ、種類ごとに名前の違う属性（名称・種類・コード）を共通の列にしています。容積率・建蔽率を数値にし、空白だけの値を NULL にしています。決定日・告示番号などは元の表記のままです
+- 都市計画決定 GIS データ: 市区町村・種類ごとの GeoJSON を、都市計画法の区分（区域・地域地区・都市施設・市街地開発事業・地区計画）と立地適正化計画で 8 つのテーブルにまとめ、種類ごとに名前の違う属性（名称・種類・コード）を共通の列にしています。容積率・建蔽率を数値にし、空白だけの値を NULL にしています。決定日・告示番号などは元の表記のままです
 - 交通量・指数などの値そのものは変更していません
 
 ## テーブル
@@ -53,7 +53,14 @@
 | `white_paper.pages` | 1 行が 1 ページ。本文・ページ番号の表記・PDF のそのページへの URL |
 | `plans.documents` | 1 行が 1 つの計画・通知等の PDF の URL。名前・sha256・ページ数 |
 | `plans.pages` | 1 行が 1 ページ。本文 |
-| `city_planning.features` | 1 行が 1 つの都市計画の区域・路線。用途地域・都市計画区域・区域区分・立地適正化計画・都市計画道路など 26 種類と形。用途地域は容積率・建蔽率を持つ |
+| `city_planning.areas` | 都市計画区域・準都市計画区域と、区域区分（市街化区域・市街化調整区域）の区域 |
+| `city_planning.use_districts` | 用途地域の区域。容積率・建蔽率 |
+| `city_planning.districts` | 用途地域以外の地域地区（特別用途地区・高度地区・防火地域・準防火地域・風致地区など 15 種類）の区域 |
+| `city_planning.roads` | 都市計画道路・広場の線 |
+| `city_planning.facilities` | 都市計画公園・緑地・墓園と一団地の復興再生拠点市街地形成施設の区域 |
+| `city_planning.land_readjustment` | 土地区画整理事業の施行区域 |
+| `city_planning.district_plans` | 地区計画の区域 |
+| `city_planning.location_optimization` | 立地適正化計画の区域（立地適正化計画区域・居住誘導区域・都市機能誘導区域）と居住調整地域 |
 | `city_planning.source_file` | 都道府県ごとの GeoJSON の zip の一覧。sha256・URL・取得日時 |
 
 ## 使い方
@@ -153,8 +160,8 @@ LIMIT 20;
 - 国土交通省 都市局が、自治体から提出された GIS データや都市計画総括図をもとに整備したデータです（令和7年度作成）。GIS データの提供が無く 2019 年 4 月以降に都市計画の変更が無かった自治体は、2018 年整備の国土数値情報から作られています
 - 区域の範囲はおおよその位置です。最新の正確な都市計画は、各自治体の担当課で確認してください
 - GIS データを公表していない自治体の都市計画は含まれません。行が無い場所は「都市計画が無い」とは限りません
-- 種類は `layer`（配布ファイル名の youto・tokei など）と `layer_name`（用途地域・都市計画区域など）で絞り込みます。用途地域の種類は `type_name`、市街化区域・市街化調整区域は区域区分（`layer = 'senbiki'`）の `type_name` です
-- 都市計画道路は線（LineString・MultiLineString）、ほかの種類は面（Polygon・MultiPolygon）です。形が空の feature（全体の約 1.4%）は `geometry` が NULL です
+- 複数の種類を持つテーブルは、`layer`（配布ファイル名の youto・tokei など）と `layer_name`（都市計画区域・区域区分など）で絞り込みます。区分は `type_name` で、たとえば市街化区域・市街化調整区域は `areas` の `type_name` です
+- `roads` は線（LineString・MultiLineString）、ほかのテーブルは面（Polygon・MultiPolygon）です。形が空の feature（全体の約 1.4%）は `geometry` が NULL です
 - 決定日・告示日・告示番号は自治体が書いたままの表記で、和暦・西暦・区切り文字がまちまちです
 
 渋谷区の用途地域ごとの面積:
@@ -162,8 +169,8 @@ LIMIT 20;
 ```sql
 SELECT type_name, floor_area_ratio, building_coverage_ratio,
        round(sum(ST_Area_Spheroid(ST_FlipCoordinates(geometry))) / 1e4, 1) AS hectares
-FROM mlit.city_planning.features
-WHERE layer = 'youto' AND city_code = '13113'
+FROM mlit.city_planning.use_districts
+WHERE city_code = '13113'
 GROUP BY ALL
 ORDER BY hectares DESC;
 ```
