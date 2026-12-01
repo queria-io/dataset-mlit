@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 取得した都市計画決定 GIS データの zip の一覧に型を付けた中間テーブル。
+hidden: true
