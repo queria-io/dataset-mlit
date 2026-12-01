@@ -11,7 +11,8 @@
 9. bids:       地方整備局の入札結果データの取得（原本は data/assets）と Parquet 化
 10. white_paper: 国土交通白書（令和3年版から）の PDF の取得とページごとの本文の Parquet 化
 11. plans:      行政事業レビューが挙げる国土交通省の計画・通知等の PDF の取得とページごとの本文の Parquet 化
-12. dbt:        dbt ビルド
+12. city_planning: 都市計画決定 GIS データ（都道府県ごとの GeoJSON の zip）の取得と展開
+13. dbt:        dbt ビルド
 
 月次の定期実行（GitHub Actions の schedule）では、毎月更新される行政処分・入札結果だけを
 取り直し、dbt もその 2 つのスキーマだけを作り直す。ほかのテーブルは fdl checkout した
@@ -28,6 +29,7 @@ import sys
 from dbt.cli.main import dbtRunner
 
 from pipelines.bids import build_bids_parquet, download_bids
+from pipelines.city_planning import download_city_planning, extract_city_planning
 from pipelines.construction_deflator import (
     build_construction_deflator_parquet,
     download_construction_deflator,
@@ -107,6 +109,8 @@ def main():
     build_white_paper_parquet()
     download_plans()
     build_plans_parquet()
+    download_city_planning()
+    extract_city_planning()
     dbt_build()
 
 

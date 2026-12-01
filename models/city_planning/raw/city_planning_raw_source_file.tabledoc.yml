@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 取得した都市計画決定 GIS データの都道府県ごとの GeoJSON の zip の一覧。pipelines/city_planning.py が書いた Parquet をそのまま読む。
+hidden: true
