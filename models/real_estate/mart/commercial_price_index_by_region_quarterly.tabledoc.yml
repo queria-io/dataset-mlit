@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 不動産価格指数（商業用不動産）
-description: |-
-  不動産価格指数（商業用不動産）の四半期の値で、2010 年平均を 100 とします。1 行が 1 地域・季節調整の別・用途・四半期で、2008 年第 2 四半期からです。
+title:
+  ja: 不動産価格指数（商業用不動産）
+  en: Real Estate Price Index (commercial real estate)
+description:
+  ja: |-
+    不動産価格指数（商業用不動産）の四半期の値で、2010 年平均を 100 とします。1 行が 1 地域・季節調整の別・用途・四半期で、2008 年第 2 四半期からです。
 
-  - 地域は全国・三大都市圏・三大都市圏以外・南関東圏の 4 区分です。南関東圏は 6 用途だけです
-  - 変化率は季節調整値が前期比、原系列が前年同期比です（`change_basis`）
+    - 地域は全国・三大都市圏・三大都市圏以外・南関東圏の 4 区分です。南関東圏は 6 用途だけです
+    - 変化率は季節調整値が前期比、原系列が前年同期比です（`change_basis`）
+  en: |-
+    Quarterly values of the Real Estate Price Index (commercial real estate), with the 2010 average as 100. Each row is one region, seasonal adjustment type, property use, and quarter, starting from the second quarter of 2008.
+
+    - The regions are four: nationwide, the three major metropolitan areas, areas outside the three major metropolitan areas, and the South Kanto area. The South Kanto area has only 6 uses.
+    - The rate of change is quarter over quarter for seasonally adjusted values and year over year for the original series (`change_basis`).
 topics:
   - 不動産価格指数
   - 商業用不動産

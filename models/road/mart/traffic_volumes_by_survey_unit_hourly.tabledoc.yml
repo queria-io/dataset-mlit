@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 道路交通センサス 時間帯別交通量
-description: |-
-  道路交通センサス（令和3年度）の時間帯別交通量です。1 行が 1 調査単位区間・上下・車種・時間帯で、7 時台から翌 6 時台までの 24 時間分です。
+title:
+  ja: 道路交通センサス 時間帯別交通量
+  en: "Road Traffic Census: hourly traffic volume"
+description:
+  ja: |-
+    道路交通センサス（令和3年度）の時間帯別交通量です。1 行が 1 調査単位区間・上下・車種・時間帯で、7 時台から翌 6 時台までの 24 時間分です。
 
-  - `traffic_census_sections` とは `(traffic_area_code, traffic_survey_unit_id) = (area_code, survey_unit_id)` で結合します。結合後に区間をまたいで合計すると二重に数えます
-  - 時刻順の並べ替えは `hour_order`（7 時台が 0）を使います
+    - `traffic_census_sections` とは `(traffic_area_code, traffic_survey_unit_id) = (area_code, survey_unit_id)` で結合します。結合後に区間をまたいで合計すると二重に数えます
+    - 時刻順の並べ替えは `hour_order`（7 時台が 0）を使います
+  en: |-
+    Hourly traffic volume from the Road Traffic Census (fiscal 2021). Each row is one survey unit section, direction, vehicle type, and hour, covering 24 hours from the 7 o'clock hour to the 6 o'clock hour of the next day.
+
+    - Join to `traffic_census_sections` with `(traffic_area_code, traffic_survey_unit_id) = (area_code, survey_unit_id)`. If you total across sections after the join, rows are counted twice.
+    - Use `hour_order` (0 for the 7 o'clock hour) to sort by time.
 sources: [census-r3]
 columns:
   - name: survey_year

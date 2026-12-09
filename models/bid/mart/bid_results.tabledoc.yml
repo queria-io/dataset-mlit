@@ -1,13 +1,24 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 国土交通省の直轄工事・業務の入札結果
-description: |-
-  地方整備局・北海道開発局が発注した建設工事と建設コンサルタント業務等の入札結果です。1 行が 1 つの案件に入札した 1 業者で、予定価格・調査基準価格・技術点と、1〜3 回目の入札額・評価値、落札したかどうかを持ちます。同じ案件の行は bid_id が同じです。
+title:
+  ja: 国土交通省の直轄工事・業務の入札結果
+  en: Bid results for MLIT directly managed works and services
+description:
+  ja: |-
+    地方整備局・北海道開発局が発注した建設工事と建設コンサルタント業務等の入札結果です。1 行が 1 つの案件に入札した 1 業者で、予定価格・調査基準価格・技術点と、1〜3 回目の入札額・評価値、落札したかどうかを持ちます。同じ案件の行は bid_id が同じです。
 
-  - 収録している局は北海道開発局と東北・関東・近畿・四国・九州の地方整備局です
-  - 各局の掲載は今年度と前年度の分が中心です。このデータセットは毎月取得して原本を保存し続けるので、取得を始めた後の分は掲載が終わっても残ります
-  - 金額は税抜きの円です。辞退・無効・予定価格超過などは、金額ではなく round1_status などの列に入ります
-  - 法人番号（legal_entity_number）は四国地方整備局の行だけにあります。ほかの局の行は業者名が「（株）」などの略記のままです
-  - 元の Excel は source_files の原本から取得できます。source_sha256 が原本の sha256 です
+    - 収録している局は北海道開発局と東北・関東・近畿・四国・九州の地方整備局です
+    - 各局の掲載は今年度と前年度の分が中心です。このデータセットは毎月取得して原本を保存し続けるので、取得を始めた後の分は掲載が終わっても残ります
+    - 金額は税抜きの円です。辞退・無効・予定価格超過などは、金額ではなく round1_status などの列に入ります
+    - 法人番号（legal_entity_number）は四国地方整備局の行だけにあります。ほかの局の行は業者名が「（株）」などの略記のままです
+    - 元の Excel は source_files の原本から取得できます。source_sha256 が原本の sha256 です
+  en: |-
+    Bid results for construction works and construction consulting services ordered by the regional development bureaus and the Hokkaido Development Bureau. Each row is one bidder in one case, with the planned price, the minimum price standard (調査基準価格), the technical score, the bid amounts and evaluation values of the first to third rounds, and whether the bidder won. Rows of the same case have the same `bid_id`.
+
+    - The bureaus included are the Hokkaido Development Bureau and the regional development bureaus of Tohoku, Kanto, Kinki, Shikoku, and Kyushu.
+    - The listing of each bureau mainly covers the current and previous fiscal years. This dataset retrieves the listings every month and keeps the originals, so data retrieved after the dataset started remains even after the listing ends.
+    - Amounts are in yen, excluding tax. Withdrawals, invalid bids, and bids above the planned price are recorded in columns such as `round1_status`, not as amounts.
+    - The corporate number (`legal_entity_number`) is present only in rows of the Shikoku Regional Development Bureau. In rows of the other bureaus, the bidder name keeps abbreviations such as "（株）".
+    - The original Excel files can be obtained from the originals in `source_files`. `source_sha256` is the sha256 of the original.
 topics:
   - 入札
   - 入札結果

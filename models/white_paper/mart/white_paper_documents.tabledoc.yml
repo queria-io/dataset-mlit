@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 国土交通白書の PDF
-description: |-
-  国土交通白書の年版ごとの PDF（一括表示の版）の一覧です。1 行が 1 つの PDF で、令和3年版から収録しています。
+title:
+  ja: 国土交通白書の PDF
+  en: "White Paper on Land, Infrastructure, Transport and Tourism: PDFs"
+description:
+  ja: |-
+    国土交通白書の年版ごとの PDF（一括表示の版）の一覧です。1 行が 1 つの PDF で、令和3年版から収録しています。
 
-  - sha256 はファイルの中身の sha256 です。white_paper.pages はこの値で PDF を指します
-  - PDF の実体はこのデータセットに置いていません。source_url から国土交通省のサイトで開けます
+    - sha256 はファイルの中身の sha256 です。white_paper.pages はこの値で PDF を指します
+    - PDF の実体はこのデータセットに置いていません。source_url から国土交通省のサイトで開けます
+  en: |-
+    A list of the PDFs of each edition of the White Paper on Land, Infrastructure, Transport and Tourism (the single-file edition). Each row is one PDF, starting from the Reiwa 3 (2021) edition.
+
+    - `sha256` is the sha256 of the file content. `white_paper.pages` refers to a PDF by this value.
+    - The PDFs themselves are not stored in this dataset. You can open them on the MLIT website from `source_url`.
 primary_key: [sha256]
 sources: [file000004]
 columns:

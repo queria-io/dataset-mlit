@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 土地区画整理事業
-description: |-
-  国土交通省 都市局の都市計画決定 GIS データのうち、土地区画整理事業です。1 行が 1 つの土地区画整理事業の施行区域で、形を持ちます。
+title:
+  ja: 土地区画整理事業
+  en: Land readjustment projects
+description:
+  ja: |-
+    国土交通省 都市局の都市計画決定 GIS データのうち、土地区画整理事業です。1 行が 1 つの土地区画整理事業の施行区域で、形を持ちます。
 
-  - 区域の範囲はおおよその位置です。実際の都市計画の決定範囲と異なることがあり、建築確認申請や重要事項説明には使えません
-  - GIS データを公表していない自治体の都市計画は含まれません。行が無い場所は「都市計画が無い」ではなく「収録していない」場合を含みます
-  - 最新の都市計画でないことがあります。自治体ごとの時点は配布元の「公表自治体及び掲載データ一覧」を確認してください
+    - 区域の範囲はおおよその位置です。実際の都市計画の決定範囲と異なることがあり、建築確認申請や重要事項説明には使えません
+    - GIS データを公表していない自治体の都市計画は含まれません。行が無い場所には、都市計画が無い場所のほか、データを収録していない場所が含まれます
+    - 最新の都市計画でないことがあります。自治体ごとの時点は配布元の「公表自治体及び掲載データ一覧」を確認してください
+  en: |-
+    From the City Planning Decision GIS Data of the City Bureau of MLIT: land readjustment projects. Each row is the implementation area of one land readjustment project, with its shape.
+
+    - The extent of each area is approximate. It may differ from the actual decided extent of the city plan, and it cannot be used for building confirmation applications or for explanations of important matters.
+    - Municipalities that do not publish GIS data are not included, so a place with no rows may still have a city plan.
+    - The data may not reflect the latest city plan. Check the date for each municipality in "公表自治体及び掲載データ一覧" (the list of municipalities that publish data and their published data) from the distributor.
 topics:
   - 都市計画
   - 土地区画整理事業

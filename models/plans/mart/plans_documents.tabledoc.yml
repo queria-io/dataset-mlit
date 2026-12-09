@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 行政事業レビューが挙げる計画・通知等の PDF
-description: |-
-  行政事業レビューのシートが「関係する計画・通知等」に挙げる URL のうち、国土交通省のサイト（www.mlit.go.jp）の PDF の一覧です。1 行が 1 つの URL で、2024 年度のシートから収録しています。
+title:
+  ja: 行政事業レビューが挙げる計画・通知等の PDF
+  en: PDFs of plans and notices listed in the Administrative Project Review
+description:
+  ja: |-
+    行政事業レビューのシートが「関係する計画・通知等」に挙げる URL のうち、国土交通省のサイト（www.mlit.go.jp）の PDF の一覧です。1 行が 1 つの URL で、2024 年度のシートから収録しています。
 
-  - sha256 はファイルの中身の sha256 です。plans.pages はこの値で PDF を指します。同じ中身の PDF が別の URL で載っていると、sha256 が同じ行が複数あります
-  - 取得できなかった URL（リンク切れ、PDF ではない応答）と、開けない PDF（壊れたもの、パスワードが要るもの）は入っていません
-  - retrieved_at が PDF を取得した日時です
-  - PDF の実体はこのデータセットに置いていません。source_url から国土交通省のサイトで開けます
+    - sha256 はファイルの中身の sha256 です。plans.pages はこの値で PDF を指します。同じ中身の PDF が別の URL で載っていると、sha256 が同じ行が複数あります
+    - 取得できなかった URL（リンク切れ、PDF ではない応答）と、開けない PDF（壊れたもの、パスワードが要るもの）は入っていません
+    - retrieved_at が PDF を取得した日時です
+    - PDF の実体はこのデータセットに置いていません。source_url から国土交通省のサイトで開けます
+  en: |-
+    PDFs on the MLIT website (www.mlit.go.jp) among the URLs that the Administrative Project Review sheets list as "related plans and notices". Each row is one URL, starting from the fiscal 2024 sheets.
+
+    - `sha256` is the sha256 of the file content. `plans.pages` refers to a PDF by this value. When PDFs with the same content are listed under different URLs, several rows have the same `sha256`.
+    - URLs that could not be retrieved (broken links and responses that are not PDFs) and PDFs that cannot be opened (corrupted or password protected) are not included.
+    - `retrieved_at` is the time the PDF was retrieved.
+    - The PDFs themselves are not stored in this dataset. You can open them on the MLIT website from `source_url`.
 primary_key: [source_url]
 sources: [rssystem]
 columns:

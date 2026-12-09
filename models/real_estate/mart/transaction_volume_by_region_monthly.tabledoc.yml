@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 不動産取引件数・面積
-description: |-
-  所有権移転登記をもとにした、用途別・取引主体別の不動産の取引件数と面積です。1 行が 1 地域・用途・月で、2008 年 4 月からです。
+title:
+  ja: 不動産取引件数・面積
+  en: Real estate transaction counts and floor area
+description:
+  ja: |-
+    所有権移転登記をもとにした、用途別・取引主体別の不動産の取引件数と面積です。1 行が 1 地域・用途・月で、2008 年 4 月からです。
 
-  - 主に中古の取引で、既存住宅販売量指数の販売量とは別のものです。公表後 3 か月は改訂されます
-  - 地域は上位と下位が同じテーブルに並びます。合計は地域の階層をまたがないように絞ってください
+    - 主に中古の取引で、既存住宅販売量指数の販売量とは別のものです。公表後 3 か月は改訂されます
+    - 地域は上位と下位が同じテーブルに並びます。合計は地域の階層をまたがないように絞ってください
+  en: |-
+    The number and floor area of real estate transactions by use and by type of party, based on ownership transfer registrations. Each row is one region, use, and month, starting from April 2008.
+
+    - The data mainly covers second-hand transactions and is different from the sales volume of the Existing Housing Sales Volume Index. Values are revised for 3 months after publication.
+    - Higher-level and lower-level regions are in the same table. When you total, filter the rows so that levels of the regional hierarchy are not mixed.
 topics:
   - 不動産取引件数
   - 不動産取引面積
