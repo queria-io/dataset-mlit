@@ -1,6 +1,6 @@
 SELECT
     bureau,
-    url,
+    url AS source_url,
     page_url,
     link_text,
     sha256,

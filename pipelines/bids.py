@@ -7,7 +7,7 @@
 1. 局の掲載ページから Excel のリンクを拾い、ファイルを取って sha256 を付ける
 2. 原本は data/assets/<sha256>.<拡張子> に置く。build-fdl.sh の FDL_ASSETS がこのフォルダを指し、
    fdl commit がリポジトリに無いものだけを assets/<sha256> に上げる
-3. ファイルの一覧（source_file）は前のバージョンの bid.source_file を引き継いで足していく。
+3. ファイルの一覧（source_files）は前のバージョンの bid.source_files を引き継いで足していく。
    掲載ページから消えたファイルも残る。手元に無い原本はリポジトリの assets から取る
 4. URL ごとに一番新しい原本を読み、1 行 = 案件 × 入札業者の Parquet にする
 
@@ -192,7 +192,7 @@ def _asset_path(digest: str, url: str) -> Path:
 
 
 def _previous_sources() -> list[dict]:
-    """前のバージョンの bid.source_file。fdl checkout した作業中のカタログから読む。"""
+    """前のバージョンの bid.source_files。fdl checkout した作業中のカタログから読む。"""
     working = os.environ.get("FDL_WORKING")
     if not working:
         logger.info(
@@ -210,15 +210,25 @@ def _previous_sources() -> list[dict]:
     connection.execute(
         f"ATTACH 'ducklake:sqlite:{escaped}' AS previous (READ_ONLY{options})"
     )
-    exists = connection.execute(
-        "SELECT count(*) FROM information_schema.tables "
-        "WHERE table_catalog = 'previous' AND table_schema = 'bid' AND table_name = 'source_file'"
-    ).fetchone()[0]
-    if not exists:
+    tables = {
+        name: column
+        for name, column in (("source_files", "source_url"), ("source_file", "url"))
+        if connection.execute(
+            "SELECT count(*) FROM information_schema.tables "
+            "WHERE table_catalog = 'previous' AND table_schema = 'bid' AND table_name = ?",
+            [name],
+        ).fetchone()[0]
+    }
+    if not tables:
         return []
-    cursor = connection.execute(
-        f"SELECT {', '.join(SOURCE_COLUMNS)} FROM previous.bid.source_file"
+    # bid.source_file (column url) was renamed to bid.source_files (column source_url).
+    # The version published before the rename still has the old table: read it once so
+    # the originals already collected are kept. Remove the old name after the first build.
+    table, url_column = next(iter(tables.items()))
+    columns = ", ".join(
+        f"{url_column} AS url" if column == "url" else column for column in SOURCE_COLUMNS
     )
+    cursor = connection.execute(f"SELECT {columns} FROM previous.bid.{table}")
     names = [column[0] for column in cursor.description]
     return [dict(zip(names, row)) for row in cursor.fetchall()]
 

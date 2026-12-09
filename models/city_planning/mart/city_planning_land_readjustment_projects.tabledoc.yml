@@ -1,0 +1,64 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 土地区画整理事業
+description: |-
+  国土交通省 都市局の都市計画決定 GIS データのうち、土地区画整理事業です。1 行が 1 つの土地区画整理事業の施行区域で、形を持ちます。
+
+  - 区域の範囲はおおよその位置です。実際の都市計画の決定範囲と異なることがあり、建築確認申請や重要事項説明には使えません
+  - GIS データを公表していない自治体の都市計画は含まれません。行が無い場所は「都市計画が無い」ではなく「収録していない」場合を含みます
+  - 最新の都市計画でないことがあります。自治体ごとの時点は配布元の「公表自治体及び掲載データ一覧」を確認してください
+topics:
+  - 都市計画
+  - 土地区画整理事業
+  - 市街地開発事業
+  - GIS
+sources: [toshi_tosiko_tk_000087]
+primary_key: [source_sha256, source_file_name, feature_index]
+columns:
+  - name: name
+    title: 名称
+    description: '事業の名称（DistName）'
+  - name: prefecture_code
+    title: 都道府県コード
+    description: '市区町村コードの上 2 桁'
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+  - name: city_code
+    title: 市区町村コード
+    description: '5 桁（Citycode）。指定都市は市のコード'
+    entity: city
+  - name: city_and_county
+    title: 市区町村名
+  - name: initial_date
+    title: 当初の決定日
+    description: '効力を生じる日（当初の決定日）（INDate）。元の表記のまま'
+  - name: final_notice_date
+    title: 最終の告示日
+    description: 'FNDate。元の表記のまま'
+  - name: initial_date_type
+    title: 当初の決定日の種類
+    description: 'ValidType。データ定義書では「決定」「廃止」「変更」のいずれか。元の表記のまま'
+  - name: decided_by
+    title: 都市計画を定める者
+    description: 'Custodian'
+  - name: initial_notice_number
+    title: 告示番号（当初）
+    description: 'INNumber'
+  - name: final_notice_number
+    title: 告示番号（最終）
+    description: 'FNNumber'
+  - name: geometry
+    title: 形
+    description: 'Polygon・MultiPolygon。CRS: EPSG:6668 (JGD2011)。配布ファイルで形が空の feature は NULL'
+  - name: source_url
+    title: 元のファイルの URL
+    description: '都道府県ごとの GeoJSON の zip'
+  - name: source_sha256
+    title: 元のファイルの sha256
+    description: 'source_files の sha256 と同じ値'
+  - name: source_file_name
+    title: zip の中のファイル名
+    description: '<市区町村コード>_<種類のキー>.geojson'
+  - name: feature_index
+    title: ファイルの中の順番
+    description: 'GeoJSON の features の何番目か（1 始まり）'

@@ -7,10 +7,37 @@ model-paths: ["models"]
 macro-paths: ["shared/macros"]
 clean-targets: ["target", "dbt_packages"]
 
+# Published names drop mart_, the schema and the dataset from a mart model's name
+# (shared/macros/generate_alias_name.sql).
+vars:
+  public_names: true
+
 models:
   mlit:
     +database: mlit
-    +materialized: table
+    # raw and stg are not published
+    +materialized: ephemeral
+    bid:
+      mart:
+        +materialized: table
+    city_planning:
+      mart:
+        +materialized: table
+    construction:
+      mart:
+        +materialized: table
+    disposition:
+      mart:
+        +materialized: table
     plans:
-      stg:
-        +materialized: view
+      mart:
+        +materialized: table
+    real_estate:
+      mart:
+        +materialized: table
+    road:
+      mart:
+        +materialized: table
+    white_paper:
+      mart:
+        +materialized: table

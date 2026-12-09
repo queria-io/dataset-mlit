@@ -4,5 +4,5 @@ SELECT
     count(*) AS total,
     count(*) FILTER (WHERE geometry IS NULL) AS missing,
     count(*) FILTER (WHERE geometry IS NULL) * 1.0 / count(*) AS missing_ratio
-FROM {{ ref('traffic_census_section') }}
+FROM {{ ref('traffic_census_sections') }}
 HAVING count(*) FILTER (WHERE geometry IS NULL) * 1.0 / count(*) > 0.01

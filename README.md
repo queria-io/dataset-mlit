@@ -8,9 +8,9 @@
 | --- | --- |
 | [令和3年度 全国道路・街路交通情勢調査（道路交通センサス）一般交通量調査](https://www.mlit.go.jp/road/census/r3/)の箇所別基本表・時間帯別交通量表と、[一般交通量調査結果の可視化ツール](https://www.mlit.go.jp/road/ir/ir-data/census_visualizationR3/index.html)の区間の形 | `road.*` |
 | [不動産価格指数・不動産取引件数・面積](https://www.mlit.go.jp/totikensangyo/totikensangyo_tk5_000085.html)の「最新データ」の Excel | `real_estate.*` |
-| [建設工事費デフレーター](https://www.mlit.go.jp/statistics/details/t-other-2_tk_000362.html)の統計表の Excel | `construction.cost_deflator_*` |
-| [公共工事設計労務単価](https://www.mlit.go.jp/totikensangyo/const/1_6_bt_000217.html)の改定ごとの記者発表の PDF の単価表 | `construction.design_labor_unit_price` |
-| [ネガティブ情報等検索サイト](https://www.mlit.go.jp/nega-inf/)の事業者の分野の検索結果と概要のページ | `disposition.administrative_action` |
+| [建設工事費デフレーター](https://www.mlit.go.jp/statistics/details/t-other-2_tk_000362.html)の統計表の Excel | `construction.cost_deflators_*` |
+| [公共工事設計労務単価](https://www.mlit.go.jp/totikensangyo/const/1_6_bt_000217.html)の改定ごとの記者発表の PDF の単価表 | `construction.design_labor_unit_prices_by_prefecture` |
+| [ネガティブ情報等検索サイト](https://www.mlit.go.jp/nega-inf/)の事業者の分野の検索結果と概要のページ | `disposition.administrative_actions` |
 | 北海道開発局と東北・関東・近畿・四国・九州の地方整備局の[入札結果データ](https://www.mlit.go.jp/tec/nyuusatu/datalink.html)の Excel（建設工事・建設コンサルタント業務等） | `bid.*` |
 | [国土交通白書](https://www.mlit.go.jp/statistics/file000004.html)の令和3年版から令和8年版までの一括 PDF | `white_paper.*` |
 | [行政事業レビュー見える化サイト](https://rssystem.go.jp)のレビューシート（政策・施策、法令等）が関係する計画・通知等として挙げる、www.mlit.go.jp の PDF | `plans.*` |
@@ -38,17 +38,17 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `road.traffic_census_section` | 1 行が 1 交通調査基本区間（全国 99,417 区間）。交通量・混雑度・旅行速度・道路構造・沿道状況と区間の形 |
-| `road.traffic_census_hourly` | 1 行が 1 調査単位区間・上下・車種・時間帯。7 時台から翌 6 時台までの 1 時間ごとの交通量 |
-| `real_estate.price_index_residential` | 不動産価格指数（住宅）。月次、2008 年 4 月から |
-| `real_estate.price_index_commercial` | 不動産価格指数（商業用不動産）。四半期、2008 年第 2 四半期から |
-| `real_estate.transaction_volume` | 不動産取引件数・面積。用途別・取引主体別、月次、2008 年 4 月から |
-| `construction.cost_deflator_monthly` | 建設工事費デフレーター（月次）。75 系列、2016 年 4 月から |
-| `construction.cost_deflator_fiscal_year` | 建設工事費デフレーター（年度次）。75 系列、1951 年度から |
-| `construction.design_labor_unit_price` | 公共工事設計労務単価。都道府県 × 51 職種、2012 年度から改定ごと |
-| `disposition.administrative_action` | 1 行が 1 件の行政処分・行政指導・指名停止。法人番号・処分の種類・根拠法令・違反行為の概要 |
-| `bid.bid_result` | 1 行が 1 つの案件に入札した 1 業者。予定価格・調査基準価格・技術点・1〜3 回目の入札額と評価値・落札したかどうか |
-| `bid.source_file` | 入札結果データの Excel の原本の一覧。sha256 の列から原本を取得できる |
+| `road.traffic_census_sections` | 1 行が 1 交通調査基本区間（全国 99,417 区間）。交通量・混雑度・旅行速度・道路構造・沿道状況と区間の形 |
+| `road.traffic_volumes_by_survey_unit_hourly` | 1 行が 1 調査単位区間・上下・車種・時間帯。7 時台から翌 6 時台までの 1 時間ごとの交通量 |
+| `real_estate.residential_price_index_by_region_monthly` | 不動産価格指数（住宅）。月次、2008 年 4 月から |
+| `real_estate.commercial_price_index_by_region_quarterly` | 不動産価格指数（商業用不動産）。四半期、2008 年第 2 四半期から |
+| `real_estate.transaction_volume_by_region_monthly` | 不動産取引件数・面積。用途別・取引主体別、月次、2008 年 4 月から |
+| `construction.cost_deflators_by_category_monthly` | 建設工事費デフレーター（月次）。75 系列、2016 年 4 月から |
+| `construction.cost_deflators_by_category_annual` | 建設工事費デフレーター（年度次）。75 系列、1951 年度から |
+| `construction.design_labor_unit_prices_by_prefecture` | 公共工事設計労務単価。都道府県 × 51 職種、2012 年度から改定ごと |
+| `disposition.administrative_actions` | 1 行が 1 件の行政処分・行政指導・指名停止。法人番号・処分の種類・根拠法令・違反行為の概要 |
+| `bid.results` | 1 行が 1 つの案件に入札した 1 業者。予定価格・調査基準価格・技術点・1〜3 回目の入札額と評価値・落札したかどうか |
+| `bid.source_files` | 入札結果データの Excel の原本の一覧。sha256 の列から原本を取得できる |
 | `white_paper.documents` | 1 行が 1 年版の国土交通白書の PDF。sha256・URL・ページ数 |
 | `white_paper.pages` | 1 行が 1 ページ。本文・ページ番号の表記・PDF のそのページへの URL |
 | `plans.documents` | 1 行が 1 つの計画・通知等の PDF の URL。名前・sha256・ページ数 |
@@ -58,10 +58,10 @@
 | `city_planning.districts` | 用途地域以外の地域地区（特別用途地区・高度地区・防火地域・準防火地域・風致地区など 15 種類）の区域 |
 | `city_planning.roads` | 都市計画道路・広場の線 |
 | `city_planning.facilities` | 都市計画公園・緑地・墓園と一団地の復興再生拠点市街地形成施設の区域 |
-| `city_planning.land_readjustment` | 土地区画整理事業の施行区域 |
+| `city_planning.land_readjustment_projects` | 土地区画整理事業の施行区域 |
 | `city_planning.district_plans` | 地区計画の区域 |
-| `city_planning.location_optimization` | 立地適正化計画の区域（立地適正化計画区域・居住誘導区域・都市機能誘導区域）と居住調整地域 |
-| `city_planning.source_file` | 都道府県ごとの GeoJSON の zip の一覧。sha256・URL・取得日時 |
+| `city_planning.location_optimization_areas` | 立地適正化計画の区域（立地適正化計画区域・居住誘導区域・都市機能誘導区域）と居住調整地域 |
+| `city_planning.source_files` | 都道府県ごとの GeoJSON の zip の一覧。sha256・URL・取得日時 |
 
 ## 使い方
 
@@ -69,7 +69,7 @@
 
 ```sql
 SELECT route_name, city_code, volume_12h, congestion_degree, roadside_type
-FROM mlit.road.traffic_census_section
+FROM mlit.road.traffic_census_sections
 WHERE prefecture_code = '13' AND up_observation_type = '観測'
 ORDER BY volume_12h DESC
 LIMIT 20;
@@ -80,14 +80,14 @@ LIMIT 20;
 - 対象は高速自動車国道・都市高速道路・一般国道・主要地方道（都道府県道・指定市市道）・一般都道府県道・指定市の一般市道の 7 区分で、一般市町村道は調査の対象外です
 - 交通量は全区間が実測ではありません。観測・非観測の別が「非観測（推定値）」の区間（全国の約 3 割）は、平成27年度調査の交通量と両年度で観測した区間のデータから推定した値です。「データなし（推定不能）」の区間は交通量が NULL です
 - 交通量の調査単位（交通量調査単位区間）は交通調査基本区間を集約したもので、同じ交通量が隣り合う複数の基本区間に付きます。区間数を数えて何本の道が混んでいるかを比べることはできません
-- `traffic_census_hourly` は交通量調査単位区間の単位です。`traffic_census_section` とは `(traffic_pref_city_code, traffic_survey_unit_id) = (pref_city_code, survey_unit_id)` で結合できますが、1 つの観測値が複数の基本区間に付くので、基本区間をまたいで合計すると二重に数えます。合計は `traffic_census_hourly` の単位のまま行ってください
+- `traffic_volumes_by_survey_unit_hourly` は交通量調査単位区間の単位です。`traffic_census_sections` とは `(traffic_area_code, traffic_survey_unit_id) = (area_code, survey_unit_id)` で結合できますが、1 つの観測値が複数の基本区間に付くので、基本区間をまたいで合計すると二重に数えます。合計は `traffic_census_hourly` の単位のまま行ってください
 - 調査の 1 日は 7 時台に始まり翌 6 時台に終わります。時刻順の並べ替えには `hour_order` を使ってください。昼間 12 時間交通量は 7 時台〜18 時台の合計です（`is_daytime_12h`）
 - 非観測でも個別調査の観測値を使った区間は、その調査の観測日を持ち、令和3年度より前のことがあります
 - 混雑度は交通量を交通容量で割った値で、1.0 を超えると需要が容量を上回っています。昼夜率は 24 時間交通量 ÷ 昼間 12 時間交通量です
 - 代表沿道状況（`roadside_type`）と交通量を組み合わせると、人通りのある商業地の道と通過交通の多い道を分けられます
 - 区間の形は、可視化ツールが配信するタイルを区間番号でまとめたものです。タイルの境界で切れた線分を集めて 1 つの MultiLineString にしています。配信時に座標が小数 5 桁（約 1m）に丸められているため、原典の精度そのものではありません。形が得られなかった区間（99,417 区間中 350 区間、0.35%）は `geometry` が NULL です
 - 配布 CSV は北海道〜茨城（都道府県コード 01〜09）でコード類の先頭の 0 が落ちているため、区間番号は 11 桁、市区町村コードと都道府県指定市コードは 5 桁に統一しています
-- 年度をまたぐ突合は `section_id_h27`（平成27年度の区間番号）で行います。番号が同じでも別の区間のことがあります
+- 年度をまたぐ突合は `section_id_fiscal_2015`（平成27年度の区間番号）で行います。番号が同じでも別の区間のことがあります
 
 ## 不動産価格指数・取引件数の注意
 
@@ -134,7 +134,7 @@ LIMIT 20;
 
 - 収録しているのは北海道開発局と東北・関東・近畿・四国・九州の地方整備局です。中部・北陸・中国の地方整備局は、入札結果データの Excel の掲載ページを確認できていないため入っていません
 - 各局の掲載は今年度と前年度の分が中心です（近畿は令和 4 年度、北海道は令和 3 年度から）。このデータセットは毎月取得して原本を保存し続けるので、取得を始めた後の分は掲載ページから消えても残ります
-- 原本は Excel のまま、このデータセットのアセット（`assets/<sha256>`）として保存しています。`bid.source_file` が原本の一覧で、`bid_result` はその全原本から毎回作り直します。同じ URL のファイルが差し替えられたときは一番新しい原本を使います
+- 原本は Excel のまま、このデータセットのアセット（`assets/<sha256>`）として保存しています。`bid.source_files` が原本の一覧で、`bid.results` はその全原本から毎回作り直します。同じ URL のファイルが差し替えられたときは一番新しい原本を使います
 - 同じ入札が複数のファイルに載るとき（関東の年度まとめと月ごとのファイルなど）は、局・工事か業務か・部局・案件名・入札日・業者名が同じ行を 1 行にまとめ、後から掲載されたファイルの行を残します
 - 法人番号は四国地方整備局の行だけにあります。ほかの局は業者名が「（株）」などの略記で、近畿（と東北の一部）は本店住所も持ちます
 - 金額は税抜きの円です。随意契約（プロポーザル方式を含む）では見積金額が契約金額で、落札者の備考は「決定」です
@@ -152,7 +152,7 @@ LIMIT 20;
 
 - 行政事業レビューのシート（2024 年度から）の「関係する計画・通知等」の URL のうち、www.mlit.go.jp の PDF だけを取り込んでいます。ほかのサイトの文書と HTML のページは入っていません
 - シートの URL には、すでに消えたページ（404）が含まれます。取得できなかった URL は `plans.documents` に入っていません
-- `fetched_at` は PDF を取得した日時です。国土交通省のサイトで PDF が差し替えられていると、中身が違うことがあります
+- `retrieved_at` は PDF を取得した日時です。国土交通省のサイトで PDF が差し替えられていると、中身が違うことがあります
 - 全文検索の索引は持っていません。全文検索は `queria/gov_documents` で行えます
 
 ## 都市計画決定 GIS データの注意

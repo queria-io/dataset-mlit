@@ -2,7 +2,7 @@ SELECT
     applied_from,
     region,
     prefecture_code,
-    prefecture_name,
+    prefecture_name AS prefecture,
     occupation_code,
     occupation,
     unit_price,

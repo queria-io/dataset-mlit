@@ -1,7 +1,5 @@
-{{ config(alias='stg_source_file') }}
-
 SELECT
-    url,
+    url AS source_url,
     page_url,
     sha256,
     bytes,
@@ -10,5 +8,5 @@ SELECT
     etag,
     last_modified,
     prefecture_code,
-    prefecture_name
+    prefecture_name AS prefecture
 FROM {{ ref('city_planning_raw_source_file') }}

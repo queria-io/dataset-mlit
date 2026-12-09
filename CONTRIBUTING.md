@@ -17,7 +17,7 @@ bash scripts/build.sh
 - 建設工事費デフレーター: 統計表のページから月次・年度次の Excel をファイル名の接頭辞で引いて取得します
 - 公共工事設計労務単価: 案内ページから改定ごとの記者発表をたどって PDF を取得します。公表済みの PDF は差し替わらないので、取得済みのものは取り直しません
 - 行政処分: 分野ごとに検索結果の一覧の全ページと、1 件ごとの概要のページを、1 秒に 1 回の頻度で取得します（全分野で約 4,000 ページ、約 1 時間）。概要のページは取得済みなら取り直しません
-- 入札結果: 局の掲載ページ（年度別のページを含む）から Excel のリンクを集めて取得し、原本を `data/assets/<sha256>.<拡張子>` に置きます。`scripts/build.sh` が `FDL_ASSETS` にこのフォルダを渡し、`fdl commit` がリポジトリに無い原本だけを上げます。原本の一覧は前のバージョンの `bid.source_file` を引き継ぎ、手元に無い原本はリポジトリのアセットから取得します
+- 入札結果: 局の掲載ページ（年度別のページを含む）から Excel のリンクを集めて取得し、原本を `data/assets/<sha256>.<拡張子>` に置きます。`scripts/build.sh` が `FDL_ASSETS` にこのフォルダを渡し、`fdl commit` がリポジトリに無い原本だけを上げます。原本の一覧は前のバージョンの `bid.source_files` を引き継ぎ、手元に無い原本はリポジトリのアセットから取得します
 - 国土交通白書: 年版ごとの一括 PDF を取得し、PyMuPDF でページごとに文字を取り出します。CID から文字に戻す対応表は、Adobe の [mapping-resources-pdf](https://github.com/adobe-type-tools/mapping-resources-pdf) の Adobe-Japan1-UCS2 をコミットを固定して取得します
 - 計画・通知等: 行政事業レビューのシートをテーブルにした Queria の公開データセット queria/rssystem の `review.related_plans` から www.mlit.go.jp の PDF の URL を集め、1 秒に 1 回の頻度で取得します。手元で流すときは、取得済みの URL を `data/plans/index.json` で覚えて取り直しません。取得と Parquet 化は dataset-shared の `review_plans.py` で行います
 - 都市計画決定 GIS データ: ダウンロードのページの表から都道府県ごとの GeoJSON の zip の URL を引いて取得し、zip の中の GeoJSON を `data/city_planning/geojson/<zip の sha256>/` に展開します。zip の中のフォルダ名は文字コードがまちまちなので使わず、ファイル名（`<市区町村コード>_<種類>.geojson`）だけを使います。この形でない名前の GeoJSON があると、展開の時点で止まります。配布元が新しい種類のファイルを足すと、テスト `city_planning_layer_known` が止めるので、`stg_city_planning_features.sql` の種類の表に、名前と入れるテーブル（都市計画法の区分）を足してください
