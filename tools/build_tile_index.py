@@ -41,7 +41,7 @@ WITH tiles AS (
        generate_series({Y_RANGE[0]}, {Y_RANGE[1]}) AS u(y)
 ), hit AS (
   SELECT x, y FROM tiles t WHERE EXISTS (
-    SELECT 1 FROM nlftp.boundary.prefecture_thinned p
+    SELECT 1 FROM nlftp.boundary.prefectures_thinned p
     WHERE ST_Intersects(p.geometry, t.box)
   )
 ), expanded AS (
