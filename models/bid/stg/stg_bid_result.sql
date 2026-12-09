@@ -14,7 +14,7 @@ SELECT
     CASE overall_evaluation WHEN '有' THEN true WHEN '無' THEN false END AS overall_evaluation,
     bidder_name,
     bidder_address,
-    corporate_number,
+    corporate_number AS legal_entity_number,
     planned_price::BIGINT AS planned_price,
     minimum_price::BIGINT AS minimum_price,
     technical_score,
