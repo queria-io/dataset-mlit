@@ -1,7 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
   ja: 道路交通センサス 区間別交通量
-  en: Road Traffic Census: traffic volume by section
+  en: "Road Traffic Census: traffic volume by section"
 description:
   ja: |-
     道路交通センサス（令和3年度）の交通調査基本区間ごとの交通量・混雑度・旅行速度・道路構造・沿道状況です。1 行が 1 区間で、区間の形を持ちます。

@@ -1,7 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
   ja: 道路交通センサス 時間帯別交通量
-  en: Road Traffic Census: hourly traffic volume
+  en: "Road Traffic Census: hourly traffic volume"
 description:
   ja: |-
     道路交通センサス（令和3年度）の時間帯別交通量です。1 行が 1 調査単位区間・上下・車種・時間帯で、7 時台から翌 6 時台までの 24 時間分です。
