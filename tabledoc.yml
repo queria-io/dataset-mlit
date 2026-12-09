@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: mlit
-title: 国土交通省 道路交通センサス・不動産価格指数・建設工事費デフレーター・公共工事設計労務単価・行政処分・入札結果・国土交通白書・計画・通知等・都市計画決定 GIS データ
-description: |-
-  国土交通省の道路交通センサス（令和3年度）の区間別・時間帯別の交通量と、不動産価格指数、不動産取引件数・面積、建設工事費デフレーター、公共工事設計労務単価、建設業者・宅地建物取引業者などへの行政処分、地方整備局・北海道開発局の直轄工事と業務の入札結果です。交通量は道路の区間の形を持ち、そのまま地図に重ねられます。行政処分は法人番号を持ちます。入札結果は案件ごとに全入札者の入札額を持ち、元の Excel も保存しています。国土交通白書は令和3年版からの本文をページごとに持ちます。行政事業レビューのシートが関係する計画・通知等として挙げる国土交通省のサイトの PDF も、ページごとの本文を持ちます。都市計画決定 GIS データは、用途地域・都市計画区域・区域区分・立地適正化計画・都市計画道路などの区域と路線の形を全国分持ちます。
+title:
+  ja: 国土交通省 道路交通センサス・不動産価格指数・建設工事費デフレーター・公共工事設計労務単価・行政処分・入札結果・国土交通白書・計画・通知等・都市計画決定 GIS データ
+  en: Ministry of Land, Infrastructure, Transport and Tourism (MLIT) Road Traffic Census, Real Estate Price Index, Construction Cost Deflator, Public Works Design Labor Wage Rates, Administrative Dispositions, Bid Results, White Paper, Plans and Notices, and City Planning Decision GIS Data
+description:
+  ja: |-
+    国土交通省の道路交通センサス（令和3年度）の区間別・時間帯別の交通量と、不動産価格指数、不動産取引件数・面積、建設工事費デフレーター、公共工事設計労務単価、建設業者・宅地建物取引業者などへの行政処分、地方整備局・北海道開発局の直轄工事と業務の入札結果です。交通量は道路の区間の形を持ち、そのまま地図に重ねられます。行政処分は法人番号を持ちます。入札結果は案件ごとに全入札者の入札額を持ち、元の Excel も保存しています。国土交通白書は令和3年版からの本文をページごとに持ちます。行政事業レビューのシートが関係する計画・通知等として挙げる国土交通省のサイトの PDF も、ページごとの本文を持ちます。都市計画決定 GIS データは、用途地域・都市計画区域・区域区分・立地適正化計画・都市計画道路などの区域と路線の形を全国分持ちます。
 
-  出典：「令和3年度全国道路・街路交通情勢調査 一般交通量調査」「不動産価格指数」「不動産取引件数・面積」「建設工事費デフレーター」「公共工事設計労務単価」「ネガティブ情報等検索サイト」（国土交通省）、各地方整備局・北海道開発局「入札結果データ」、「国土交通白書」（国土交通省）、行政事業レビュー見える化サイトが挙げる国土交通省の計画・通知等、「都市計画決定GISデータ」（国土交通省）。Queria が加工したものです。
+    出典：「令和3年度全国道路・街路交通情勢調査 一般交通量調査」「不動産価格指数」「不動産取引件数・面積」「建設工事費デフレーター」「公共工事設計労務単価」「ネガティブ情報等検索サイト」（国土交通省）、各地方整備局・北海道開発局「入札結果データ」、「国土交通白書」（国土交通省）、行政事業レビュー見える化サイトが挙げる国土交通省の計画・通知等、「都市計画決定GISデータ」（国土交通省）。Queria が加工したものです。
+  en: |-
+    Data of the Ministry of Land, Infrastructure, Transport and Tourism: traffic volume by road section and time of day from the Road Traffic Census (fiscal 2021), the Real Estate Price Index, the number and floor area of real estate transactions, the Construction Cost Deflator, public works design labor wage rates, administrative dispositions against construction contractors and real estate transaction business operators, and bid results for directly managed works and services of the regional development bureaus and the Hokkaido Development Bureau. Traffic volumes have the shape of the road section and can be overlaid directly on a map. Administrative dispositions have corporate numbers. Bid results have the bid amounts of all bidders for each case, and the original Excel files are also stored. The White Paper on Land, Infrastructure, Transport and Tourism has its text by page from the 2021 edition. It also holds the text of each page of the PDFs on Ministry of Land, Infrastructure, Transport and Tourism websites that the Administrative Project Review sheets list as related plans and notices. The City Planning Decision GIS Data holds nationwide shapes of areas and routes such as use districts, city planning areas, urbanization promotion and control area divisions, location normalization plans and city planning roads.
+
+    Source: "Fiscal 2021 Nationwide Road and Street Traffic Census, General Traffic Volume Survey", "Real Estate Price Index", "Number and Floor Area of Real Estate Transactions", "Construction Cost Deflator", "Public Works Design Labor Wage Rates" and "Negative Information Search Site" (Ministry of Land, Infrastructure, Transport and Tourism); "Bid Result Data" of each regional development bureau and the Hokkaido Development Bureau; "White Paper on Land, Infrastructure, Transport and Tourism" (Ministry of Land, Infrastructure, Transport and Tourism); plans and notices of the Ministry of Land, Infrastructure, Transport and Tourism listed by the Administrative Project Review Visualization Site; "City Planning Decision GIS Data" (Ministry of Land, Infrastructure, Transport and Tourism). Processed by Queria.
 image: cover.png
 topics:
   - 道路交通センサス
