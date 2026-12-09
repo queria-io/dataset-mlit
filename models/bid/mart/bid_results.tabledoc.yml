@@ -14,7 +14,10 @@ description:
   en: |-
     Bid results for construction works and construction consulting services ordered by the regional development bureaus and the Hokkaido Development Bureau. Each row is one bidder in one case, with the planned price, the minimum price standard (調査基準価格), the technical score, the bid amounts and evaluation values of the first to third rounds, and whether the bidder won. Rows of the same case have the same `bid_id`.
 
+    - The bureaus included are the Hokkaido Development Bureau and the regional development bureaus of Tohoku, Kanto, Kinki, Shikoku, and Kyushu.
+    - The listing of each bureau mainly covers the current and previous fiscal years. This dataset retrieves the listings every month and keeps the originals, so data retrieved after the dataset started remains even after the listing ends.
     - Amounts are in yen, excluding tax. Withdrawals, invalid bids, and bids above the planned price are recorded in columns such as `round1_status`, not as amounts.
+    - The corporate number (`legal_entity_number`) is present only in rows of the Shikoku Regional Development Bureau. In rows of the other bureaus, the bidder name keeps abbreviations such as "（株）".
     - The original Excel files can be obtained from the originals in `source_files`. `source_sha256` is the sha256 of the original.
 topics:
   - 入札

@@ -34,7 +34,7 @@ columns:
     dimension: categorical
   - name: category_path
     title: 工事種類の括り
-    description: 上の括りから「 > 」でつないだもの。この列で一意
+    description: 上の括りから「 > 」で連結した文字列。この列で一意
   - name: parent_category
     title: 一つ上の括り
     description: 最上位の建設総合と、構造別・用途別の15系列は NULL

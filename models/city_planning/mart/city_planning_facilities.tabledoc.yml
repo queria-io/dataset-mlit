@@ -12,7 +12,9 @@ description:
   en: |-
     From the City Planning Decision GIS Data of the City Bureau of MLIT: parks, and facilities for forming urban areas as reconstruction and revitalization bases in a single block (一団地の復興再生拠点市街地形成施設). Each row is the area of one urban facility, with its shape.
 
+    - The extent of each area is approximate. It may differ from the actual decided extent of the city plan, and it cannot be used for building confirmation applications or for explanations of important matters.
     - Municipalities that do not publish GIS data are not included, so a place with no rows may still have a city plan.
+    - The data may not reflect the latest city plan. Check the date for each municipality in "公表自治体及び掲載データ一覧" (the list of municipalities that publish data and their published data) from the distributor.
 topics:
   - 都市計画
   - 都市計画公園

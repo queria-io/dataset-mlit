@@ -13,6 +13,7 @@ description:
     A list of the Excel files of the "Bid Result Data" published by the regional development bureaus and the Hokkaido Development Bureau. Each row is one original file, with the URL, the listing page, the retrieval time, and the sha256 of the file.
 
     - The originals are stored as assets of this dataset. You can obtain a file by using the `sha256` column.
+    - The listing of each bureau mainly covers the current and previous fiscal years. Files that disappear from the listing page are kept in this list.
     - When the file at the same URL is replaced, there is a separate row for each sha256. `bid.results` is built from the newest original for each URL.
 topics:
   - 入札結果

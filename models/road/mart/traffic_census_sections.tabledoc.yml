@@ -13,6 +13,8 @@ description:
     Traffic volume, congestion degree, travel speed, road structure, and roadside conditions for each basic traffic survey section of the Road Traffic Census (fiscal 2021). Each row is one section, with the shape of the section.
 
     - About 30% of the sections nationwide have estimated values without observation (`up_observation_type`, `down_observation_type`).
+    - The survey unit of traffic volume is coarser than a basic section, so the same traffic volume is attached to adjacent sections. The number of sections cannot be used to compare the size of traffic volume.
+    - General municipal roads are not covered by the survey.
 sources: [census-r3]
 columns:
   - name: survey_year
