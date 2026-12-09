@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 公共工事設計労務単価（都道府県別・職種別）
-description: |-
-  公共工事の積算に使う、都道府県別・職種別の建設技能者の日額単価（8 時間当たりの円）です。1 行が 1 適用開始月・都道府県・職種で、2012 年度の単価からです。
+title:
+  ja: 公共工事設計労務単価（都道府県別・職種別）
+  en: Public Works Design Labor Wage Rates (by prefecture and occupation)
+description:
+  ja: |-
+    公共工事の積算に使う、都道府県別・職種別の建設技能者の日額単価（8 時間当たりの円）です。1 行が 1 適用開始月・都道府県・職種で、2012 年度の単価からです。
 
-  - 単価が設定されていない職種・都道府県は行がありません
-  - 時間外などの割増賃金と、法定福利費などの経費は含みません
+    - 単価が設定されていない職種・都道府県は行がありません
+    - 時間外などの割増賃金と、法定福利費などの経費は含みません
+  en: |-
+    Daily wage rates of construction workers by prefecture and occupation (yen per 8 hours), used to estimate the cost of public works. Each row is one month of application start, prefecture, and occupation, starting from the rates for fiscal 2012.
+
+    - There is no row for an occupation and prefecture without a rate.
+    - Premium pay for overtime and similar work, and expenses such as statutory welfare costs, are not included.
 topics:
   - 公共工事設計労務単価
   - 設計労務単価

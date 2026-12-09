@@ -1,7 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 道路交通センサスの元にしたファイル
-description: |-
-  road のテーブルの元にした道路交通センサスの CSV（都道府県ごと）と区間形状の GeoJSON タイルの一覧です。1 行が 1 つのファイルで、同じ URL でも中身が変われば別の行になります。traffic_census_section・traffic_census_hourly の source_sha256 と sha256 で結合できます。区間形状は複数のタイルから作るので、タイルとは結合できません。
+title:
+  ja: 道路交通センサスの元にしたファイル
+  en: Source files of the Road Traffic Census
+description:
+  ja: |-
+    road のテーブルの元にした道路交通センサスの CSV（都道府県ごと）と区間形状の GeoJSON タイルの一覧です。1 行が 1 つのファイルで、同じ URL でも中身が変われば別の行になります。`traffic_census_sections` と `traffic_volumes_by_survey_unit_hourly` の `source_sha256` 列を、このテーブルの `sha256` 列と結合できます。区間形状は複数のタイルから作るので、タイルとは結合できません。
+  en: |-
+    The Road Traffic Census CSV files (one per prefecture) and the GeoJSON tiles of section shapes that the road tables are built from. Each row is one file. The same URL with different content produces a separate row. Join `source_sha256` of `traffic_census_sections` and `traffic_volumes_by_survey_unit_hourly` to `sha256`. Section shapes are built from several tiles, so they cannot be joined to a tile.
 primary_key: [sha256]
 columns:
   - name: source_url

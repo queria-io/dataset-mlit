@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 不動産価格指数（住宅）
-description: |-
-  不動産価格指数（住宅）の月次の値で、2010 年平均を 100 とします。1 行が 1 地域・季節調整の別・用途・月で、2008 年 4 月からです。
+title:
+  ja: 不動産価格指数（住宅）
+  en: Real Estate Price Index (residential)
+description:
+  ja: |-
+    不動産価格指数（住宅）の月次の値で、2010 年平均を 100 とします。1 行が 1 地域・季節調整の別・用途・月で、2008 年 4 月からです。
 
-  - 全国・地方ブロック・都市圏・都府県が同じテーブルに並びます。合計や平均は地域の階層をまたがないように絞ってください
-  - 変化率は季節調整値が前月比、原系列が前年同月比です（`change_basis`）
+    - 全国・地方ブロック・都市圏・都府県が同じテーブルに並びます。合計や平均は地域の階層をまたがないように絞ってください
+    - 変化率は季節調整値が前月比、原系列が前年同月比です（`change_basis`）
+  en: |-
+    Monthly values of the Real Estate Price Index (residential), with the 2010 average as 100. Each row is one region, seasonal adjustment type, property use, and month, starting from April 2008.
+
+    - Nationwide, regional blocks, metropolitan areas, and prefectures are in the same table. When you total or average, filter the rows so that levels of the regional hierarchy are not mixed.
+    - The rate of change is month over month for seasonally adjusted values and year over year for the original series (`change_basis`).
 topics:
   - 不動産価格指数
   - 住宅価格

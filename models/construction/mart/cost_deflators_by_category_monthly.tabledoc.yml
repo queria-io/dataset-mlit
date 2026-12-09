@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 建設工事費デフレーター（月次）
-description: |-
-  建設工事費デフレーターの月次の値で、2020 年度平均を 100 とします。1 行が 1 工事種類・月で、2016 年 4 月からです。
+title:
+  ja: 建設工事費デフレーター（月次）
+  en: Construction Cost Deflator (monthly)
+description:
+  ja: |-
+    建設工事費デフレーターの月次の値で、2020 年度平均を 100 とします。1 行が 1 工事種類・月で、2016 年 4 月からです。
 
-  - 名目の工事費をこの値で割って 100 を掛けると、2020 年度価格の実質額になります
-  - 75 系列の上位の括りと内訳が同じテーブルに並びます。`category_path` か `level` で絞ってから使ってください
+    - 名目の工事費をこの値で割って 100 を掛けると、2020 年度価格の実質額になります
+    - 75 系列の上位の括りと内訳が同じテーブルに並びます。`category_path` か `level` で絞ってから使ってください
+  en: |-
+    Monthly values of the Construction Cost Deflator, with the fiscal 2020 average as 100. Each row is one construction category and month, starting from April 2016.
+
+    - Dividing a nominal construction cost by this value and multiplying by 100 gives the real amount at fiscal 2020 prices.
+    - The 75 series, both the upper-level groups and their breakdowns, are in the same table. Filter by `category_path` or `level` before you use it.
 topics:
   - 建設工事費デフレーター
   - 建設工事費

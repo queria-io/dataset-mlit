@@ -1,11 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地域地区（用途地域以外）
-description: |-
-  国土交通省 都市局の都市計画決定 GIS データのうち、特別用途地区・特定用途制限地域・特例容積率適用地区・高層住居誘導地区・高度地区・高度利用地区・特定用途誘導地区・都市再生特別地区・防火地域・準防火地域・特定防災街区整備地区・風致地区・歴史的風土保存地区・歴史的風土特別保存地区・特別緑地保全地区・緑化地域・航空機騒音障害防止地区・航空機騒音障害防止特別地区です。1 行が 1 つの地域地区の区域で、形を持ちます。
+title:
+  ja: 地域地区（用途地域以外）
+  en: Zones and districts other than use districts
+description:
+  ja: |-
+    国土交通省 都市局の都市計画決定 GIS データのうち、特別用途地区・特定用途制限地域・特例容積率適用地区・高層住居誘導地区・高度地区・高度利用地区・特定用途誘導地区・都市再生特別地区・防火地域・準防火地域・特定防災街区整備地区・風致地区・歴史的風土保存地区・歴史的風土特別保存地区・特別緑地保全地区・緑化地域・航空機騒音障害防止地区・航空機騒音障害防止特別地区です。1 行が 1 つの地域地区の区域で、形を持ちます。
 
-  - 区域の範囲はおおよその位置です。実際の都市計画の決定範囲と異なることがあり、建築確認申請や重要事項説明には使えません
-  - GIS データを公表していない自治体の都市計画は含まれません。行が無い場所は「都市計画が無い」ではなく「収録していない」場合を含みます
-  - 最新の都市計画でないことがあります。自治体ごとの時点は配布元の「公表自治体及び掲載データ一覧」を確認してください
+    - 区域の範囲はおおよその位置です。実際の都市計画の決定範囲と異なることがあり、建築確認申請や重要事項説明には使えません
+    - GIS データを公表していない自治体の都市計画は含まれません。行が無い場所には、都市計画が無い場所のほか、データを収録していない場所が含まれます
+    - 最新の都市計画でないことがあります。自治体ごとの時点は配布元の「公表自治体及び掲載データ一覧」を確認してください
+  en: |-
+    From the City Planning Decision GIS Data of the City Bureau of MLIT: special use districts, specified use restriction areas, special floor area ratio districts, high-rise residential promotion districts, height districts, high-utilization districts, specified use promotion districts, urban renaissance special districts, fire prevention districts, quasi-fire prevention districts, specified disaster prevention block improvement zones, scenic districts, historical landscape preservation districts, special historical landscape preservation districts, special green space conservation districts, greening districts, aircraft noise prevention districts, and special aircraft noise prevention districts. Each row is the area of one zone or district, with its shape.
+
+    - Municipalities that do not publish GIS data are not included, so a place with no rows may still have a city plan.
 topics:
   - 都市計画
   - 地域地区

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 建設工事費デフレーター（年度次）
-description: |-
-  建設工事費デフレーターの年度の値で、2020 年度平均を 100 とします。1 行が 1 工事種類・年度で、1951 年度からです。
+title:
+  ja: 建設工事費デフレーター（年度次）
+  en: Construction Cost Deflator (annual)
+description:
+  ja: |-
+    建設工事費デフレーターの年度の値で、2020 年度平均を 100 とします。1 行が 1 工事種類・年度で、1951 年度からです。
 
-  - 工事種類は月次（`cost_deflators_by_category_monthly`）と同じ 75 系列です。古い年度ほど公表されている系列が少なく、建設総合は 1960 年度からです
-  - 2023 年度以降は暫定のウエイトを使った値です（`is_provisional`）
+    - 工事種類は月次（`cost_deflators_by_category_monthly`）と同じ 75 系列です。古い年度ほど公表されている系列が少なく、建設総合は 1960 年度からです
+    - 2023 年度以降は暫定のウエイトを使った値です（`is_provisional`）
+  en: |-
+    Annual values of the Construction Cost Deflator, with the fiscal 2020 average as 100. Each row is one construction category and fiscal year, starting from fiscal 1951.
+
+    - The 75 categories are the same as in the monthly table (`cost_deflators_by_category_monthly`). Fewer categories are published for older fiscal years, and the overall construction series starts in fiscal 1960.
+    - Values from fiscal 2023 onward use provisional weights (`is_provisional`).
 topics:
   - 建設工事費デフレーター
   - 建設工事費
@@ -25,7 +33,7 @@ columns:
     description: 公表資料の見出しの名前。名前だけでは一意にならない
   - name: category_path
     title: 工事種類の括り
-    description: 上の括りから「 > 」でつないだもの。この列で一意
+    description: 上の括りから「 > 」で連結した文字列。この列で一意
   - name: parent_category
     title: 一つ上の括り
     description: 最上位の建設総合と、構造別・用途別の15系列は NULL

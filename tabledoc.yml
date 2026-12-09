@@ -106,18 +106,34 @@ spatial_coverage: [JP]
 update_frequency: irregular
 schemas:
   - name: road
-    title: 道路
+    title:
+      ja: 道路
+      en: Roads
   - name: real_estate
-    title: 不動産価格・取引件数
+    title:
+      ja: 不動産価格・取引件数
+      en: Real estate prices and transaction counts
   - name: construction
-    title: 建設工事費・労務単価
+    title:
+      ja: 建設工事費・労務単価
+      en: Construction costs and labor wage rates
   - name: disposition
-    title: 行政処分
+    title:
+      ja: 行政処分
+      en: Administrative dispositions
   - name: bid
-    title: 入札結果
+    title:
+      ja: 入札結果
+      en: Bid results
   - name: white_paper
-    title: 国土交通白書
+    title:
+      ja: 国土交通白書
+      en: White Paper on Land, Infrastructure, Transport and Tourism
   - name: plans
-    title: 計画・通知等
+    title:
+      ja: 計画・通知等
+      en: Plans and notices
   - name: city_planning
-    title: 都市計画
+    title:
+      ja: 都市計画
+      en: City planning

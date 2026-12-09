@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 国土交通省の事業者への行政処分等
-description: |-
-  国土交通省と都道府県が、建設業者・宅地建物取引業者・鉄道事業者・自動車整備事業者など国土交通省所管の事業者に行った行政処分・行政指導・指名停止です。1 行が 1 件の処分等で、処分等年月日・処分等を行った者・処分の種類・根拠法令・違反行為の概要を持ちます。
+title:
+  ja: 国土交通省の事業者への行政処分等
+  en: Administrative dispositions against businesses under MLIT jurisdiction
+description:
+  ja: |-
+    国土交通省と都道府県が、建設業者・宅地建物取引業者・鉄道事業者・自動車整備事業者など国土交通省所管の事業者に行った行政処分・行政指導・指名停止です。1 行が 1 件の処分等で、処分等年月日・処分等を行った者・処分の種類・根拠法令・違反行為の概要を持ちます。
 
-  - ネガティブ情報等検索サイトに載っているおおむね過去 5 年分です。古い処分は収録していません
-  - 1 つの違反に複数の処分（営業停止と指示など）が出ると、処分ごとに行が分かれます
-  - 法人番号（`legal_entity_number`）は検索サイトに載っている行だけにあります。法人番号が無く、名前に法人の種類も無い個人事業主の行は収録していません
-  - 自動車運送事業者（バス・トラック・タクシー）と旅行業者の処分は、このテーブルにはありません
+    - ネガティブ情報等検索サイトに載っているおおむね過去 5 年分です。古い処分は収録していません
+    - 1 つの違反に複数の処分（営業停止と指示など）が出ると、処分ごとに行が分かれます
+    - 法人番号（`legal_entity_number`）は検索サイトに載っている行だけにあります。法人番号が無く、名前に法人の種類も無い個人事業主の行は収録していません
+    - 自動車運送事業者（バス・トラック・タクシー）と旅行業者の処分は、このテーブルにはありません
+  en: |-
+    Administrative dispositions, administrative guidance, and designated bidder suspensions that MLIT and prefectures have imposed on businesses under MLIT jurisdiction, such as construction contractors, real estate transaction business operators, railway operators, and motor vehicle maintenance businesses. Each row is one disposition, with the date, the authority that imposed it, the type of disposition, the legal basis, and a summary of the violation.
+
+    - The data covers roughly the past 5 years listed on the Negative Information Search Site (ネガティブ情報等検索サイト). Older dispositions are not included.
+    - When one violation leads to several dispositions (such as a business suspension and an instruction), each disposition has its own row.
+    - The corporate number (`legal_entity_number`) is present only in rows that have it on the search site. Rows of sole proprietors, which have no corporate number and no corporate type in the name, are not included.
+    - Dispositions against motor carriers (buses, trucks, taxis) and travel agencies are not in this table.
 topics:
   - 行政処分
   - ネガティブ情報

@@ -1,11 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 道路交通センサス 区間別交通量
-description: |-
-  道路交通センサス（令和3年度）の交通調査基本区間ごとの交通量・混雑度・旅行速度・道路構造・沿道状況です。1 行が 1 区間で、区間の形を持ちます。
+title:
+  ja: 道路交通センサス 区間別交通量
+  en: Road Traffic Census: traffic volume by section
+description:
+  ja: |-
+    道路交通センサス（令和3年度）の交通調査基本区間ごとの交通量・混雑度・旅行速度・道路構造・沿道状況です。1 行が 1 区間で、区間の形を持ちます。
 
-  - 全国の約 3 割の区間は観測していない推定値です（`up_observation_type`・`down_observation_type`）
-  - 交通量の調査単位は基本区間より粗く、同じ交通量が隣の区間にも付きます。区間数を交通量の大きさの比較に使えません
-  - 一般市町村道は調査の対象外です
+    - 全国の約 3 割の区間は観測していない推定値です（`up_observation_type`・`down_observation_type`）
+    - 交通量の調査単位は基本区間より粗く、同じ交通量が隣の区間にも付きます。区間数を交通量の大きさの比較に使えません
+    - 一般市町村道は調査の対象外です
+  en: |-
+    Traffic volume, congestion degree, travel speed, road structure, and roadside conditions for each basic traffic survey section of the Road Traffic Census (fiscal 2021). Each row is one section, with the shape of the section.
+
+    - About 30% of the sections nationwide have estimated values without observation (`up_observation_type`, `down_observation_type`).
 sources: [census-r3]
 columns:
   - name: survey_year
@@ -13,7 +20,7 @@ columns:
     description: 令和3年度調査は 2021
   - name: section_id
     title: 交通調査基本区間番号
-    description: 11桁。この表で一意
+    description: 11桁。このテーブルで一意
   - name: generation_code
     title: 世代管理番号
     description: 区間の分割・属性変更で繰り上がる。年度をまたぐ突合で使う
