@@ -1,5 +1,3 @@
-{{ config(materialized='ephemeral') }}
-
 -- zip から展開した GeoJSON の feature。ファイルは data/city_planning/geojson/<zip の sha256>/<市区町村コード>_<種類>.geojson
 SELECT
     regexp_extract(filename, '([0-9a-f]{64})/[^/]+$', 1) AS source_sha256,

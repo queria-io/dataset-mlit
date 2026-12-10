@@ -3,13 +3,13 @@
 -- 商業用の南関東圏は倉庫・工場などを公表していないので、用途の数ではなく期間の終わりで見る。
 WITH residential AS (
     SELECT region_code, adjustment, category, max(period_start) AS last_period
-    FROM {{ ref('price_index_residential') }}
+    FROM {{ ref('residential_price_index_by_region_monthly') }}
     GROUP BY ALL
 ),
 
 commercial AS (
     SELECT region_code, adjustment, category, max(period_start) AS last_period
-    FROM {{ ref('price_index_commercial') }}
+    FROM {{ ref('commercial_price_index_by_region_quarterly') }}
     GROUP BY ALL
 )
 

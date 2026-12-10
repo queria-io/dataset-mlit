@@ -1,12 +1,10 @@
-{{ config(alias='district_plans') }}
-
 -- 1 行が 1 つの地区計画の区域
 SELECT
     f.name,
     f.prefecture_code,
-    f.prefecture_name,
+    f.prefecture,
     f.city_code,
-    f.city_name,
+    f.city_and_county,
     f.initial_date,
     f.final_notice_date,
     f.initial_date_type,
@@ -14,7 +12,7 @@ SELECT
     f.initial_notice_number,
     f.final_notice_number,
     f.geometry,
-    s.url AS source_url,
+    s.source_url,
     f.source_sha256,
     f.source_file_name,
     f.feature_index

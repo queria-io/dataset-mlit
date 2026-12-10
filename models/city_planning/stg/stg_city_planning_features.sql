@@ -1,5 +1,3 @@
-{{ config(materialized='ephemeral') }}
-
 -- feature の属性を列にする。属性の名前は種類ごとに違う（データ定義書）ので、名称・種類・コードの列にまとめる。
 -- 種類（配布ファイル名の youto など）ごとに、名前と、どの mart に入れるか（都市計画法の区分）を付ける
 WITH layers AS (
@@ -58,9 +56,9 @@ SELECT
     TRY_CAST(p->>'FAR' AS DOUBLE) AS floor_area_ratio,
     TRY_CAST(p->>'BCR' AS DOUBLE) AS building_coverage_ratio,
     left(p->>'Citycode', 2) AS prefecture_code,
-    p->>'Pref' AS prefecture_name,
+    p->>'Pref' AS prefecture,
     p->>'Citycode' AS city_code,
-    p->>'Cityname' AS city_name,
+    p->>'Cityname' AS city_and_county,
     nullif(trim(p->>'INDate'), '') AS initial_date,
     nullif(trim(p->>'FNDate'), '') AS final_notice_date,
     nullif(trim(p->>'ValidType'), '') AS initial_date_type,
