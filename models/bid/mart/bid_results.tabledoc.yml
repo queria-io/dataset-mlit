@@ -81,7 +81,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 13 桁。四国地方整備局の行だけ
-    entity: corporate_number
+    entity: legal_entity
   - name: planned_price
     title: 予定価格（税抜き、円）
   - name: minimum_price
