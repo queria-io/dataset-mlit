@@ -128,10 +128,3 @@ columns:
   - name: source_sha256
     title: 元のファイルの sha256
     description: source_files の sha256 と同じ値
-metrics:
-  - {name: planned_price, expr: planned_price}
-  - {name: minimum_price, expr: minimum_price}
-  - {name: round1_amount, expr: round1_amount}
-  - {name: round2_amount, expr: round2_amount}
-  - {name: round3_amount, expr: round3_amount}
-  - {name: estimate_amount, expr: estimate_amount}
