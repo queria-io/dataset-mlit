@@ -7,12 +7,12 @@ description:
     建設工事費デフレーターの年度の値で、2020 年度平均を 100 とします。1 行が 1 工事種類・年度で、1951 年度からです。
 
     - 工事種類は月次（`cost_deflators_by_category_monthly`）と同じ 75 系列です。古い年度ほど公表されている系列が少なく、建設総合は 1960 年度からです
-    - 2023 年度以降は暫定のウエイトを使った値です（`is_provisional`）
+    - 新しい年度は暫定のウエイトを使った値です。暫定の年度は `is_provisional` が true です
   en: |-
     Annual values of the Construction Cost Deflator, with the fiscal 2020 average as 100. Each row is one construction category and fiscal year, starting from fiscal 1951.
 
     - The 75 categories are the same as in the monthly table (`cost_deflators_by_category_monthly`). Fewer categories are published for older fiscal years, and the overall construction series starts in fiscal 1960.
-    - Values from fiscal 2023 onward use provisional weights (`is_provisional`).
+    - Recent fiscal years use provisional weights. Those years have `is_provisional` set to true.
 topics:
   - 建設工事費デフレーター
   - 建設工事費
