@@ -1,0 +1,31 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 会議の資料の文字起こし
+description: |-
+  councils.materials の資料のうち、府省が作った PDF の文字起こしです。1 行が 1 つの PDF の 1 ページです。
+
+  - text は、PDF に入っている文字を NFKC で正規化した値です。文字の入っていないページと、記号に化けるページは、国立国会図書館の NDLOCR-Lite（CC BY 4.0）で画像から読んだ文字です。どちらかは transcription で分かります
+  - 文字認識には読み誤りがあります。段組みや図の中の文字は、読む順になっていないことがあります
+  - page は PDF の 1 始まりのページ番号です。印刷されたページ番号は page_label にあります（PDF に付いているときだけ）
+primary_key:
+  - sha256
+  - page
+sources:
+  - councils
+columns:
+  - name: sha256
+    title: PDF の sha256
+    description: councils.materials の sha256
+  - name: page
+    title: ページ
+  - name: page_label
+    title: ページラベル
+    description: PDF に付いている印刷上のページ番号
+  - name: text
+    title: 文字起こし
+  - name: transcription
+    title: 文字起こしの方法
+    description: pdf（PDF に入っている文字）・ocr（文字認識）
+    dimension: categorical
+  - name: cid_repaired_chars
+    title: CID から戻した文字数
+    description: 文字コードの対応表が無いフォントの文字を、Adobe-Japan1 の文字の番号から戻した数

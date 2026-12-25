@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: source
+    database: mlit
+    schema: _source
+    tables:
+      - name: council_links
+      - name: council_files

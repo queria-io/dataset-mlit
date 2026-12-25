@@ -1,0 +1,84 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 白書の PDF
+  en: White paper PDFs
+description:
+  ja: |-
+    国土交通白書・土地白書・交通政策白書・観光白書・レポート海難審判の PDF の一覧です。1 行が 1 つの PDF の URL で、2021 年（令和3年版）から収録しています。
+
+    - 章ごとに分けた PDF と、全体を 1 つにした PDF の両方が載っている白書は、両方が入っています
+    - PDF の原本は asset_sha256 で開けます。ページごとの文字起こしは white_papers.pages にあり、sha256 で結びます
+    - 掲載が終わった PDF も、取得済みのものは残します（is_listed が false）
+    - 図表には国土交通省以外の著作物が含まれることがあります。使うときは資料ごとに確認してください
+  en: |-
+    A list of white paper PDFs. Each row is one PDF URL, starting from the 2021 edition.
+
+    - When a white paper is published both by chapter and as a single file, both are included.
+    - Open the original PDF from `asset_sha256`. The text of each page is in `white_papers.pages`, joined on `sha256`.
+    - PDFs that are no longer listed on the source page are kept once retrieved (`is_listed` is false).
+    - Figures may include works by third parties. Check each document before reuse.
+primary_key: [url]
+sources: [white_papers]
+columns:
+  - name: url
+    title:
+      ja: PDF の URL
+      en: PDF URL
+  - name: page_url
+    title:
+      ja: 掲載ページの URL
+      en: Source page URL
+  - name: white_paper
+    title:
+      ja: 白書の名前
+      en: White paper
+    dimension: categorical
+  - name: edition
+    title:
+      ja: 年版
+      en: Edition
+    description:
+      ja: 題名の年を西暦で表した値。令和7年版と令和7年度は、どちらも 2025
+      en: The year in the title, in the Gregorian calendar
+  - name: label
+    title:
+      ja: 資料番号
+      en: Document number
+  - name: title
+    title:
+      ja: 題名
+      en: Title
+    description:
+      ja: リンクの文字。「本文」のように単独では分からないものには、直前の文字を付ける
+      en: The link text, with the preceding text added when it is not clear on its own
+  - name: sha256
+    title:
+      ja: PDF の sha256
+      en: SHA-256 of the PDF
+  - name: asset_sha256
+    title:
+      ja: PDF の原本
+      en: Original PDF
+    description:
+      ja: このデータセットに保存した PDF の sha256
+      en: SHA-256 of the PDF stored in this dataset
+    asset: true
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Size in bytes
+  - name: page_count
+    title:
+      ja: ページ数
+      en: Page count
+  - name: retrieved_at
+    title:
+      ja: 取得日時
+      en: Retrieved at
+  - name: is_listed
+    title:
+      ja: 掲載中か
+      en: Listed
+    description:
+      ja: 直近の取得で、掲載ページにリンクがあったか
+      en: Whether the source page had the link at the latest retrieval

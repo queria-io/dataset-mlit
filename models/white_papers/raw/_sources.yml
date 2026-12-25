@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: white_paper_source
+    database: mlit
+    schema: _source
+    tables:
+      - name: white_paper_links
+      - name: white_paper_files
