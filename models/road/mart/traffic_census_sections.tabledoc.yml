@@ -47,6 +47,7 @@ columns:
   - name: city_code
     title: 市区町村コード
     description: 5桁。令和3年4月1日時点の標準コードで、指定市は区ごと
+    entity: city
   - name: is_motorway
     title: 自動車専用道路
   - name: section_type_code
