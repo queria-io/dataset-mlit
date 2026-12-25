@@ -2,6 +2,43 @@
 
 国土交通省の統計のうち、道路交通センサスの交通量、不動産価格指数と不動産取引件数・面積、建設工事費デフレーター、公共工事設計労務単価、建設業者・宅地建物取引業者などへの行政処分、地方整備局・北海道開発局の直轄工事・業務の入札結果、国土交通白書の本文、全国の都市計画決定 GIS データを、SQL で集計・地図表示できるテーブルにしたデータセットです。交通量は道路の区間の形を持つので、出店や施設配置の検討で沿道の交通量を地図に重ねられます。
 
+## 会議の資料（councils）
+
+「[審議会・委員会等](https://www.mlit.go.jp/policy/shingikai/index.html)」の一覧にある会議の資料（PDF）を収録しています。会議のページに載っている回が対象で、「過去の開催状況」などの別のページに移った回は含みません。
+
+| テーブル | 内容 |
+| --- | --- |
+| `councils.materials` | 1 行が 1 つの PDF の URL。会議・回・開催日・題名・作成者の区分 |
+| `councils.pages` | 1 行が 1 ページ。府省が作った資料の文字起こし |
+
+- 府省が作った資料は、PDF の原本をアセットとして保存しています（`councils.materials` の `asset_sha256`）。企業・団体・有識者が出した資料と、作成者が分からない資料は、題名とリンクだけを持ちます
+- 文字の入っていないページは、国立国会図書館の [NDLOCR-Lite](https://github.com/ndl-lab/ndlocr-lite)（CC BY 4.0）で読んでいます（`councils.pages` の `transcription` が `ocr`）
+- 取り込みは dataset-shared の `council_materials.py` で行います。1 秒に 1 回の頻度で、新しい開催日の資料から取得します
+
+「人口減少」を含むページを新しい順に並べる:
+
+```sql
+SELECT m.council, m.meeting_date, m.title, p.page, m.url || '#page=' || p.page AS page_url
+FROM mlit.councils.pages AS p
+JOIN mlit.councils.materials AS m USING (sha256)
+WHERE p.text LIKE '%人口減少%'
+ORDER BY m.meeting_date DESC NULLS LAST
+LIMIT 20;
+```
+
+## 白書（white_papers）
+
+2021 年（令和3年版）からの国土交通白書・土地白書・交通政策白書・観光白書・レポート海難審判の PDF を収録しています。
+
+| テーブル | 内容 |
+| --- | --- |
+| `white_papers.documents` | 1 行が 1 つの PDF の URL。白書の名前・年版・題名・原本 |
+| `white_papers.pages` | 1 行が 1 ページの文字起こし |
+
+- PDF の原本をアセットとして保存しています（`asset_sha256`）。図表には国土交通省以外の著作物が含まれることがあります
+- 文字の入っていないページは、国立国会図書館の [NDLOCR-Lite](https://github.com/ndl-lab/ndlocr-lite)（CC BY 4.0）で読んでいます（`transcription` が `ocr`）
+- 取り込みは dataset-shared の `white_papers.py` で行います。1 秒に 1 回の頻度で、新しい年版から取得します
+
 ## 出典と利用条件
 
 | 原典 | テーブル |
@@ -144,7 +181,7 @@ LIMIT 20;
 - 本文は PDF から取り出した文字です。段組みや図の中の文字は、読む順が前後することがあります
 - 図の軸の数字など、ごく一部の文字は正しく戻せていません。`cid_repaired_chars` は、そのページで CID から戻した文字の数です
 - `page` は PDF の先頭から数えたページ、`page_label` は紙面に印刷されたページ番号です
-- 図表には国土交通省以外の著作物が含まれることがあります。このデータセットは本文の文字だけを持ち、PDF の原本は保存していません
+- 図表には国土交通省以外の著作物が含まれることがあります。計画・通知等は本文の文字だけを持ち、PDF の原本は保存していません
 
 全文検索は、府省の文書をまとめた Queria のデータセット `queria/gov_documents` で行えます。2 文字ずつ区切った索引（`search.page_bigrams`）を持ち、BM25 の順に並べる例がそのデータセットの説明にあります。
 

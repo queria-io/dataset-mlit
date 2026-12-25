@@ -10,16 +10,17 @@
 8. negative_info: ネガティブ情報等検索サイトの行政処分等の取得と Parquet 化
 9. bids:       地方整備局の入札結果データの取得（原本は data/assets）と Parquet 化
 10. white_paper: 国土交通白書（令和3年版から）の PDF の取得とページごとの本文の Parquet 化
-11. plans:      行政事業レビューが挙げる国土交通省の計画・通知等の PDF の取得とページごとの本文の Parquet 化
-12. city_planning: 都市計画決定 GIS データ（都道府県ごとの GeoJSON の zip）の取得と展開
-13. dbt:        dbt ビルド
+11. white_papers・councils: 白書と会議の資料の一覧・PDF の原本・文字起こしの取り込み（どちらも時間で打ち切り、残りは次の回）
+12. plans:      行政事業レビューが挙げる国土交通省の計画・通知等の PDF の取得とページごとの本文の Parquet 化
+13. city_planning: 都市計画決定 GIS データ（都道府県ごとの GeoJSON の zip）の取得と展開
+14. dbt:        dbt ビルド
 
-月次の定期実行（GitHub Actions の schedule）では、毎月更新される行政処分・入札結果だけを
-取り直し、dbt もその 2 つのスキーマだけを作り直す。ほかのテーブルは fdl checkout した
+月次の定期実行（GitHub Actions の schedule）では、行政処分・入札結果・会議の資料・白書だけを
+取り直し、dbt もその 4 つのスキーマだけを作り直す。ほかのテーブルは fdl checkout した
 前のバージョンのまま残る。
 
     python main.py            # すべて
-    python main.py monthly    # 行政処分・入札結果だけ
+    python main.py monthly    # 行政処分・入札結果・会議の資料・白書だけ
 """
 
 import logging
@@ -30,6 +31,7 @@ from dbt.cli.main import dbtRunner
 
 from pipelines.bids import build_bids_parquet, download_bids
 from pipelines.city_planning import download_city_planning, extract_city_planning
+from pipelines.councils import download_councils
 from pipelines.construction_deflator import (
     build_construction_deflator_parquet,
     download_construction_deflator,
@@ -51,12 +53,13 @@ from pipelines.transaction_volume import (
     download_transaction_volume,
 )
 from pipelines.white_paper import build_white_paper_parquet, download_white_paper
+from pipelines.white_papers import download_white_papers
 
 logger = logging.getLogger("pipelines")
 
 
 # 月次で作り直すスキーマ
-MONTHLY_SELECT = ["path:models/disposition", "path:models/bid"]
+MONTHLY_SELECT = ["path:models/disposition", "path:models/bid", "path:models/councils", "path:models/white_papers"]
 
 
 def dbt_build(select: list[str] | None = None):
@@ -87,6 +90,8 @@ def main():
         build_negative_info_parquet()
         download_bids()
         build_bids_parquet()
+        download_councils()
+        download_white_papers()
         dbt_build(MONTHLY_SELECT)
         return
 
@@ -107,6 +112,8 @@ def main():
     build_bids_parquet()
     download_white_paper()
     build_white_paper_parquet()
+    download_white_papers()
+    download_councils()
     download_plans()
     build_plans_parquet()
     download_city_planning()

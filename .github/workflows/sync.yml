@@ -43,6 +43,6 @@ jobs:
       # 1リクエスト 0.6 秒ほどかかり、4 並列・全体で毎秒5リクエストまでに抑えると取得だけで約1時間かかる。
       # 行政処分の検索サイトも 1 秒に 1 回で約 4,000 ページ取るので、さらに約1時間かかる。
       # 既定の 90 分では余裕が無い
-      timeout_minutes: 300
+      timeout_minutes: 350
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

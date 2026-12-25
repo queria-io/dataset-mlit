@@ -1,0 +1,55 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 会議の資料
+description: |-
+  国土交通省のサイトの「審議会・委員会等」の一覧にある会議のページに載っている、PDF の資料の一覧です。1 行が 1 つの PDF の URL です。掲載が終わった資料も、取得済みのものは残します（is_listed が false）。
+
+  - 府省が作った資料（provider が government）は、PDF の原本を asset_sha256 で開けます。ページごとの文字起こしは councils.pages にあり、sha256 で結びます
+  - 企業・団体・有識者が出した資料（other）と、作成者が分からない資料（unknown）は、題名とリンクだけを持ちます
+  - provider は、題名と 1 ページ目の文字から機械で見分けた値です。誤ることがあります。どちらにも作成者の名前が無い資料は、同じ掲載ページに府省以外の提出資料が無ければ government、あれば unknown です。題名だけで府省以外の資料と分かるものと、まだ取得していない資料は NULL です
+  - council・meeting・meeting_date は、会議のページの見出しと、リンクのある行から読んだ値です。読めないときは NULL です
+  - 図表には府省以外の著作物が含まれることがあります。使うときは資料ごとに確認してください
+primary_key:
+  - url
+sources:
+  - councils
+columns:
+  - name: url
+    title: PDF の URL
+  - name: page_url
+    title: 掲載ページの URL
+    description: PDF へのリンクがあるページ
+  - name: council_url
+    title: 会議のページの URL
+  - name: council
+    title: 会議
+    description: 会議のページの題名
+  - name: meeting
+    title: 回
+    description: 「第3回」の形
+  - name: meeting_date
+    title: 開催日
+  - name: label
+    title: 資料番号
+    description: 「資料1」「参考資料2」の形
+  - name: title
+    title: 題名
+    description: リンクの文字。「本文」のように単独では分からないものには、直前の文字を付ける
+  - name: provider
+    title: 作成者の区分
+    description: government（府省）・other（府省以外）・unknown（分からない）
+    dimension: categorical
+  - name: sha256
+    title: PDF の sha256
+  - name: asset_sha256
+    title: PDF の原本
+    description: このデータセットに保存した PDF の sha256。府省が作った資料だけに入る
+    asset: true
+  - name: bytes
+    title: バイト数
+  - name: page_count
+    title: ページ数
+  - name: retrieved_at
+    title: 取得日時
+  - name: is_listed
+    title: 掲載中か
+    description: 直近の取得で、会議のページにリンクがあったか
