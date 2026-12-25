@@ -27,6 +27,6 @@ SITE = Site(
 MAX_MINUTES = int(os.environ.get("COUNCILS_MAX_MINUTES", "60"))
 
 
-def download_councils() -> None:
-    links = ingest_links(SITE, max_minutes=MAX_MINUTES, skip_unchanged=True)
-    ingest_files(SITE, links, max_minutes=MAX_MINUTES)
+def download_councils(max_minutes: int = MAX_MINUTES) -> None:
+    links = ingest_links(SITE, max_minutes=max_minutes, skip_unchanged=True)
+    ingest_files(SITE, links, max_minutes=max_minutes)

@@ -17,10 +17,12 @@
 
 月次の定期実行（GitHub Actions の schedule）では、行政処分・入札結果・会議の資料・白書だけを
 取り直し、dbt もその 4 つのスキーマだけを作り直す。ほかのテーブルは fdl checkout した
-前のバージョンのまま残る。
+前のバージョンのまま残る。会議の資料と白書だけの取り込みの続きは documents で行う。
+手動実行では、workflow の mode（SYNC_MODE）でも選べる。
 
     python main.py            # すべて
     python main.py monthly    # 行政処分・入札結果・会議の資料・白書だけ
+    python main.py documents  # 会議の資料・白書だけ
 """
 
 import logging
@@ -59,7 +61,8 @@ logger = logging.getLogger("pipelines")
 
 
 # 月次で作り直すスキーマ
-MONTHLY_SELECT = ["path:models/disposition", "path:models/bid", "path:models/councils", "path:models/white_papers"]
+DOCUMENTS_SELECT = ["path:models/councils", "path:models/white_papers"]
+MONTHLY_SELECT = ["path:models/disposition", "path:models/bid", *DOCUMENTS_SELECT]
 
 
 def dbt_build(select: list[str] | None = None):
@@ -83,6 +86,12 @@ def main():
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
         force=True,
     )
+
+    if "documents" in (*sys.argv[1:], os.environ.get("SYNC_MODE")):
+        download_councils(max_minutes=120)
+        download_white_papers()
+        dbt_build(DOCUMENTS_SELECT)
+        return
 
     monthly = sys.argv[1:] == ["monthly"] or os.environ.get("GITHUB_EVENT_NAME") == "schedule"
     if monthly:
@@ -112,8 +121,9 @@ def main():
     build_bids_parquet()
     download_white_paper()
     build_white_paper_parquet()
-    download_white_papers()
-    download_councils()
+    # ほかの取得に 3 時間ほどかかり、Sync の制限時間に収まらないので短く打ち切る。残りは documents と定期実行で取る
+    download_white_papers(max_minutes=10)
+    download_councils(max_minutes=10)
     download_plans()
     build_plans_parquet()
     download_city_planning()
