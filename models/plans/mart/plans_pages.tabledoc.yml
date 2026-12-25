@@ -21,15 +21,31 @@ primary_key: [sha256, page]
 sources: [rssystem]
 columns:
   - name: sha256
-    title: PDF の sha256
-    description: plans.documents の sha256
+    title:
+      ja: PDF の sha256
+      en: PDF sha256
+    description:
+      ja: plans.documents の sha256
+      en: sha256 of plans.documents
   - name: page
-    title: ページ
-    description: PDF の 1 始まりのページ番号
+    title:
+      ja: ページ
+      en: Page
+    description:
+      ja: PDF の 1 始まりのページ番号
+      en: 1-based page number of the PDF
   - name: page_label
-    title: ページラベル
-    description: PDF に付いている印刷上のページ番号
+    title:
+      ja: ページラベル
+      en: Page label
+    description:
+      ja: PDF に付いている印刷上のページ番号
+      en: Printed page number on the PDF
   - name: text
-    title: 本文
+    title:
+      ja: 本文
+      en: Body text
   - name: cid_repaired_chars
-    title: CID から戻した文字数
+    title:
+      ja: CID から戻した文字数
+      en: Number of characters recovered from CID

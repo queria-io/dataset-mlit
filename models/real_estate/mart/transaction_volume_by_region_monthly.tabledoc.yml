@@ -29,65 +29,139 @@ topics:
 sources: [real-estate-price-index]
 columns:
   - name: region_code
-    title: 地域番号
-    description: 公表資料の地域番号。1=全国、2-1〜2-9=地方ブロック、3-1〜3-3=都市圏、4-1〜4-3=都府県
+    title:
+      ja: 地域番号
+      en: Area number
+    description:
+      ja: 公表資料の地域番号。1=全国、2-1〜2-9=地方ブロック、3-1〜3-3=都市圏、4-1〜4-3=都府県
+      en: Area number in the published material. 1=nationwide, 2-1 to 2-9=regional blocks, 3-1 to 3-3=metropolitan areas, 4-1 to 4-3=prefectures
   - name: region_name
-    title: 地域名
+    title:
+      ja: 地域名
+      en: Area name
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁。東京都・愛知県・大阪府の行だけに入り、それ以外の地域は NULL
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。東京都・愛知県・大阪府の行だけに入り、それ以外の地域は NULL
+      en: 2 digits. Filled only in rows of Tokyo, Aichi Prefecture and Osaka Prefecture; NULL for other areas
     entity: prefecture
   - name: category
-    title: 用途
-    description: 戸建住宅・マンション(区分所有)・店舗・オフィスなど 7 区分
+    title:
+      ja: 用途
+      en: Use
+    description:
+      ja: 戸建住宅・マンション(区分所有)・店舗・オフィスなど 7 区分
+      en: 7 categories such as detached houses, condominiums (unit ownership), stores, and offices
     dimension: categorical
   - name: period_start
-    title: 対象月
-    description: 対象月の1日
+    title:
+      ja: 対象月
+      en: Target month
+    description:
+      ja: 対象月の1日
+      en: 1st day of the target month
   - name: year
-    title: 年
+    title:
+      ja: 年
+      en: Year
   - name: month
-    title: 月
+    title:
+      ja: 月
+      en: Month
   - name: transaction_count
-    title: 取引件数
+    title:
+      ja: 取引件数
+      en: Number of transactions
   - name: transaction_count_change_rate
-    title: 取引件数の対前年同月比（%）
-    description: 公表資料の値。2008年4月〜2009年3月は比べる月が無いので NULL
+    title:
+      ja: 取引件数の対前年同月比（%）
+      en: Year-on-year change in number of transactions for the same month (%)
+    description:
+      ja: 公表資料の値。2008年4月〜2009年3月は比べる月が無いので NULL
+      en: Value in the published material. NULL for April 2008 to March 2009 because there is no month to compare with
   - name: count_individual_to_individual
-    title: 取引件数（個人→個人）
-    description: 売り手が個人、買い手が個人の取引の件数
+    title:
+      ja: 取引件数（個人→個人）
+      en: Number of transactions (individual to individual)
+    description:
+      ja: 売り手が個人、買い手が個人の取引の件数
+      en: Number of transactions with an individual seller and individual buyer
   - name: count_individual_to_corporation
-    title: 取引件数（個人→法人）
-    description: 売り手が個人、買い手が法人の取引の件数
+    title:
+      ja: 取引件数（個人→法人）
+      en: Number of transactions (individual to corporation)
+    description:
+      ja: 売り手が個人、買い手が法人の取引の件数
+      en: Number of transactions with an individual seller and corporate buyer
   - name: count_corporation_to_individual
-    title: 取引件数（法人→個人）
-    description: 売り手が法人、買い手が個人の取引の件数
+    title:
+      ja: 取引件数（法人→個人）
+      en: Number of transactions (corporation to individual)
+    description:
+      ja: 売り手が法人、買い手が個人の取引の件数
+      en: Number of transactions with a corporate seller and individual buyer
   - name: count_corporation_to_corporation
-    title: 取引件数（法人→法人）
-    description: 売り手が法人、買い手が法人の取引の件数
+    title:
+      ja: 取引件数（法人→法人）
+      en: Number of transactions (corporation to corporation)
+    description:
+      ja: 売り手が法人、買い手が法人の取引の件数
+      en: Number of transactions with a corporate seller and corporate buyer
   - name: count_corporate_net_purchase
-    title: 法人の売買動向（件数）
-    description: 法人が買った件数 − 売った件数。正なら法人の買い越し
+    title:
+      ja: 法人の売買動向（件数）
+      en: Corporate buying and selling trends (number of transactions)
+    description:
+      ja: 法人が買った件数 − 売った件数。正なら法人の買い越し
+      en: Number of purchases by corporations − number of sales. Positive means corporations are net buyers
   - name: transaction_area
-    title: 取引面積（㎡）
+    title:
+      ja: 取引面積（㎡）
+      en: Transaction area (㎡)
   - name: transaction_area_change_rate
-    title: 取引面積の対前年同月比（%）
-    description: 公表資料の値。2008年4月〜2009年3月は比べる月が無いので NULL
+    title:
+      ja: 取引面積の対前年同月比（%）
+      en: Year-on-year change in transaction area for the same month (%)
+    description:
+      ja: 公表資料の値。2008年4月〜2009年3月は比べる月が無いので NULL
+      en: Value in the published material. NULL for April 2008 to March 2009 because there is no month to compare with
   - name: area_individual_to_individual
-    title: 取引面積（個人→個人、㎡）
+    title:
+      ja: 取引面積（個人→個人、㎡）
+      en: Transaction area (individual to individual, ㎡)
   - name: area_individual_to_corporation
-    title: 取引面積（個人→法人、㎡）
+    title:
+      ja: 取引面積（個人→法人、㎡）
+      en: Transaction area (individual to corporation, ㎡)
   - name: area_corporation_to_individual
-    title: 取引面積（法人→個人、㎡）
+    title:
+      ja: 取引面積（法人→個人、㎡）
+      en: Transaction area (corporation to individual, ㎡)
   - name: area_corporation_to_corporation
-    title: 取引面積（法人→法人、㎡）
+    title:
+      ja: 取引面積（法人→法人、㎡）
+      en: Transaction area (corporation to corporation, ㎡)
   - name: area_corporate_net_purchase
-    title: 法人の売買動向（面積、㎡）
-    description: 法人が買った面積 − 売った面積。正なら法人の買い越し
+    title:
+      ja: 法人の売買動向（面積、㎡）
+      en: Corporate buying and selling trends (area, ㎡)
+    description:
+      ja: 法人が買った面積 − 売った面積。正なら法人の買い越し
+      en: Area purchased by corporations − area sold. Positive means corporations are net buyers
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
   - name: source_sheet
-    title: 元の Excel のシート名
+    title:
+      ja: 元の Excel のシート名
+      en: Sheet name in the source Excel
   - name: source_row
-    title: 元の Excel の行番号
+    title:
+      ja: 元の Excel の行番号
+      en: Row number in the source Excel

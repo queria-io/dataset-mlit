@@ -21,16 +21,32 @@ primary_key: [source_url]
 sources: [rssystem]
 columns:
   - name: source_url
-    title: PDF の URL
-    description: 行政事業レビューのシートの計画通知等URL
+    title:
+      ja: PDF の URL
+      en: PDF URL
+    description:
+      ja: 行政事業レビューのシートの計画通知等URL
+      en: Plan notice URL etc. in the administrative project review sheet
   - name: sha256
-    title: PDF の sha256
+    title:
+      ja: PDF の sha256
+      en: PDF sha256
   - name: title
-    title: 計画・通知等の名前
-    description: 行政事業レビューのシートの計画通知名。同じ URL が複数のシートにあるときは新しい年度の名前。同じ年度に複数の名前があるときは最も多く書かれている名前
+    title:
+      ja: 計画・通知等の名前
+      en: Name of plan, notice, etc.
+    description:
+      ja: 行政事業レビューのシートの計画通知名。同じ URL が複数のシートにあるときは新しい年度の名前。同じ年度に複数の名前があるときは最も多く書かれている名前
+      en: Plan notice name in the administrative project review sheet. If the same URL appears on several sheets, the name from the newer fiscal year. If there are several names within the same fiscal year, the most frequently written name
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: page_count
-    title: ページ数
+    title:
+      ja: ページ数
+      en: Number of pages
   - name: retrieved_at
-    title: 取得日時
+    title:
+      ja: 取得日時
+      en: Retrieval date and time

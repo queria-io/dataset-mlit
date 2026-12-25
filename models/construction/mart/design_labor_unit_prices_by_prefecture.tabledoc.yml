@@ -29,36 +29,76 @@ topics:
 sources: [1_6_bt_000217]
 columns:
   - name: applied_from
-    title: 適用開始月
-    description: 単価を適用する最初の月の1日
+    title:
+      ja: 適用開始月
+      en: Month of application start
+    description:
+      ja: 単価を適用する最初の月の1日
+      en: First day of the first month to which the unit price applies
   - name: region
-    title: 地方連絡協議会
-    description: 北海道・東北・関東・北陸・中部・近畿・中国・四国・九州・沖縄の10地方
+    title:
+      ja: 地方連絡協議会
+      en: Regional liaison council
+    description:
+      ja: 北海道・東北・関東・北陸・中部・近畿・中国・四国・九州・沖縄の10地方
+      en: '10 regions: Hokkaido, Tohoku, Kanto, Hokuriku, Chubu, Kinki, Chugoku, Shikoku, Kyushu, Okinawa'
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁
+      en: 2 digits
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: occupation_code
-    title: 職種コード
-    description: 公表資料の「調査対象職種の定義・作業内容」の番号（01〜51）
+    title:
+      ja: 職種コード
+      en: Occupation code
+    description:
+      ja: 公表資料の「調査対象職種の定義・作業内容」の番号（01〜51）
+      en: Number in "調査対象職種の定義・作業内容" (definitions and work content of surveyed occupations) of the published material (01 to 51)
     dimension: categorical
   - name: occupation
-    title: 職種
-    description: 2013年度までの交通誘導員A・Bは交通誘導警備員A・Bに統一
+    title:
+      ja: 職種
+      en: Occupation
+    description:
+      ja: 2013年度までの交通誘導員A・Bは交通誘導警備員A・Bに統一
+      en: Traffic control guards A and B up to fiscal 2013 are unified into traffic control security guards A and B
     dimension: categorical
   - name: unit_price
-    title: 設計労務単価
-    description: 円。所定労働時間内8時間当たり
+    title:
+      ja: 設計労務単価
+      en: Public works design labor unit price
+    description:
+      ja: 円。所定労働時間内8時間当たり
+      en: yen. Per 8 hours within prescribed working hours
   - name: is_held_over
-    title: 前年度に据え置いた単価か
-    description: 2021・2022年3月適用分の特別措置で据え置いた単価は true
+    title:
+      ja: 前年度に据え置いた単価か
+      en: Whether the unit price was kept from the previous fiscal year
+    description:
+      ja: 2021・2022年3月適用分の特別措置で据え置いた単価は true
+      en: true for unit prices held unchanged under the special measure applied from March 2021 and March 2022
   - name: is_disaster_area_rate
-    title: 被災3県の括弧書きの単価か
-    description: 岩手県・宮城県・福島県で、公表資料が括弧書きにした単価は true
+    title:
+      ja: 被災3県の括弧書きの単価か
+      en: Whether it is the parenthesized unit price for the 3 disaster-affected prefectures
+    description:
+      ja: 岩手県・宮城県・福島県で、公表資料が括弧書きにした単価は true
+      en: true for unit prices that the published material put in parentheses, in Iwate, Miyagi, and Fukushima Prefectures
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
   - name: source_page
-    title: 元の PDF のページ番号
+    title:
+      ja: 元の PDF のページ番号
+      en: Page number in the source PDF
