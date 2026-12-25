@@ -25,5 +25,5 @@ PAPERS = [
 MAX_MINUTES = int(os.environ.get("WHITE_PAPERS_MAX_MINUTES", "60"))
 
 
-def download_white_papers() -> None:
-    ingest_white_papers("mlit", PAPERS, user_agent="queria-dataset-mlit (+https://queria.io/)", max_minutes=MAX_MINUTES)
+def download_white_papers(max_minutes: int = MAX_MINUTES) -> None:
+    ingest_white_papers("mlit", PAPERS, user_agent="queria-dataset-mlit (+https://queria.io/)", max_minutes=max_minutes)

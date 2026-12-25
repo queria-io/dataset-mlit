@@ -88,7 +88,7 @@ def main():
     )
 
     if "documents" in (*sys.argv[1:], os.environ.get("SYNC_MODE")):
-        download_councils()
+        download_councils(max_minutes=120)
         download_white_papers()
         dbt_build(DOCUMENTS_SELECT)
         return
@@ -121,8 +121,9 @@ def main():
     build_bids_parquet()
     download_white_paper()
     build_white_paper_parquet()
-    download_white_papers()
-    download_councils()
+    # ほかの取得に 3 時間ほどかかり、Sync の制限時間に収まらないので短く打ち切る。残りは documents と定期実行で取る
+    download_white_papers(max_minutes=10)
+    download_councils(max_minutes=10)
     download_plans()
     build_plans_parquet()
     download_city_planning()
