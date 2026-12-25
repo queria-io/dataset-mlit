@@ -1,0 +1,55 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 白書の文字起こし
+  en: White paper page text
+description:
+  ja: |-
+    white_papers.documents の PDF の文字起こしです。1 行が 1 つの PDF の 1 ページです。
+
+    - text は、PDF に入っている文字を NFKC で正規化した値です。文字の入っていないページと、記号に化けるページは、国立国会図書館の NDLOCR-Lite（CC BY 4.0）で画像から読んだ文字です。どちらかは transcription で分かります
+    - 文字認識には読み誤りがあります。段組みや図の中の文字は、読む順になっていないことがあります
+  en: |-
+    The text of the PDFs in `white_papers.documents`. Each row is one page of one PDF.
+
+    - `text` is the text embedded in the PDF, normalized with NFKC. Pages without usable text are read from the page image with NDLOCR-Lite by the National Diet Library (CC BY 4.0). `transcription` tells which.
+    - OCR text contains errors. Text in columns and figures may not be in reading order.
+primary_key: [sha256, page]
+sources: [white_papers]
+columns:
+  - name: sha256
+    title:
+      ja: PDF の sha256
+      en: SHA-256 of the PDF
+    description:
+      ja: white_papers.documents の sha256
+      en: "`sha256` in `white_papers.documents`"
+  - name: page
+    title:
+      ja: ページ
+      en: Page
+    description:
+      ja: PDF の 1 始まりのページ番号
+      en: Page number in the PDF, starting at 1
+  - name: page_label
+    title:
+      ja: ページラベル
+      en: Page label
+    description:
+      ja: PDF に付いている印刷上のページ番号
+      en: The printed page number stored in the PDF
+  - name: text
+    title:
+      ja: 文字起こし
+      en: Text
+  - name: transcription
+    title:
+      ja: 文字起こしの方法
+      en: Transcription method
+    description:
+      ja: pdf（PDF に入っている文字）・ocr（文字認識）
+      en: "`pdf` (text in the PDF) or `ocr` (read from the image)"
+    dimension: categorical
+  - name: cid_repaired_chars
+    title:
+      ja: CID から戻した文字数
+      en: Characters repaired from CIDs

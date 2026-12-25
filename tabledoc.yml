@@ -67,6 +67,12 @@ licenses:
   - JP-PDL-1.0
 
 sources:
+  - id: councils
+    title: 審議会・委員会等（国土交通省）
+    url: https://www.mlit.go.jp/policy/shingikai/index.html
+  - id: white_papers
+    title: 国土交通省の白書
+    url: https://www.mlit.go.jp/statistics/file000004.html
   - id: census-r3
     title: 令和3年度 全国道路・街路交通情勢調査 一般交通量調査（国土交通省）
     url: https://www.mlit.go.jp/road/census/r3/
@@ -105,6 +111,14 @@ temporal_coverage: {start: "1951", end: null}
 spatial_coverage: [JP]
 update_frequency: irregular
 schemas:
+  - name: councils
+    title:
+      ja: 会議の資料
+      en: Council materials
+  - name: white_papers
+    title:
+      ja: 白書
+      en: White papers
   - name: road
     title:
       ja: 道路

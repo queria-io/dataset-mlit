@@ -1,0 +1,51 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 会議の資料の文字起こし
+description: |-
+  councils.materials の資料のうち、府省が作った PDF の文字起こしです。1 行が 1 つの PDF の 1 ページです。
+
+  - text は、PDF に入っている文字を NFKC で正規化した値です。文字の入っていないページと、記号に化けるページは、国立国会図書館の NDLOCR-Lite（CC BY 4.0）で画像から読んだ文字です。どちらかは transcription で分かります
+  - 文字認識には読み誤りがあります。段組みや図の中の文字は、読む順になっていないことがあります
+  - page は PDF の 1 始まりのページ番号です。印刷されたページ番号は page_label にあります（PDF に付いているときだけ）
+primary_key:
+  - sha256
+  - page
+sources:
+  - councils
+columns:
+  - name: sha256
+    title:
+      ja: PDF の sha256
+      en: PDF sha256
+    description:
+      ja: councils.materials の sha256
+      en: sha256 of councils.materials
+  - name: page
+    title:
+      ja: ページ
+      en: Page
+  - name: page_label
+    title:
+      ja: ページラベル
+      en: Page label
+    description:
+      ja: PDF に付いている印刷上のページ番号
+      en: Printed page number on the PDF
+  - name: text
+    title:
+      ja: 文字起こし
+      en: Transcription
+  - name: transcription
+    title:
+      ja: 文字起こしの方法
+      en: Transcription method
+    description:
+      ja: pdf（PDF に入っている文字）・ocr（文字認識）
+      en: pdf (text contained in the PDF) or ocr (character recognition)
+    dimension: categorical
+  - name: cid_repaired_chars
+    title:
+      ja: CID から戻した文字数
+      en: Number of characters recovered from CID
+    description:
+      ja: 文字コードの対応表が無いフォントの文字を、Adobe-Japan1 の文字の番号から戻した数
+      en: Number of characters restored from Adobe-Japan1 character numbers for fonts that have no character code mapping table
