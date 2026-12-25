@@ -22,7 +22,7 @@ columns:
       en: SHA-256 of the PDF
     description:
       ja: white_papers.documents の sha256
-      en: `sha256` in `white_papers.documents`
+      en: "`sha256` in `white_papers.documents`"
   - name: page
     title:
       ja: ページ
@@ -47,7 +47,7 @@ columns:
       en: Transcription method
     description:
       ja: pdf（PDF に入っている文字）・ocr（文字認識）
-      en: `pdf` (text in the PDF) or `ocr` (read from the image)
+      en: "`pdf` (text in the PDF) or `ocr` (read from the image)"
     dimension: categorical
   - name: cid_repaired_chars
     title:
