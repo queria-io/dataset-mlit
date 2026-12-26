@@ -13,19 +13,39 @@ sources:
   - councils
 columns:
   - name: sha256
-    title: PDF の sha256
-    description: councils.materials の sha256
+    title:
+      ja: PDF の sha256
+      en: PDF sha256
+    description:
+      ja: councils.materials の sha256
+      en: sha256 of councils.materials
   - name: page
-    title: ページ
+    title:
+      ja: ページ
+      en: Page
   - name: page_label
-    title: ページラベル
-    description: PDF に付いている印刷上のページ番号
+    title:
+      ja: ページラベル
+      en: Page label
+    description:
+      ja: PDF に付いている印刷上のページ番号
+      en: Printed page number on the PDF
   - name: text
-    title: 文字起こし
+    title:
+      ja: 文字起こし
+      en: Transcription
   - name: transcription
-    title: 文字起こしの方法
-    description: pdf（PDF に入っている文字）・ocr（文字認識）
+    title:
+      ja: 文字起こしの方法
+      en: Transcription method
+    description:
+      ja: pdf（PDF に入っている文字）・ocr（文字認識）
+      en: pdf (text contained in the PDF) or ocr (character recognition)
     dimension: categorical
   - name: cid_repaired_chars
-    title: CID から戻した文字数
-    description: 文字コードの対応表が無いフォントの文字を、Adobe-Japan1 の文字の番号から戻した数
+    title:
+      ja: CID から戻した文字数
+      en: Number of characters recovered from CID
+    description:
+      ja: 文字コードの対応表が無いフォントの文字を、Adobe-Japan1 の文字の番号から戻した数
+      en: Number of characters restored from Adobe-Japan1 character numbers for fonts that have no character code mapping table

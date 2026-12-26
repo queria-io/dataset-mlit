@@ -25,42 +25,90 @@ topics:
 sources: [real-estate-price-index]
 columns:
   - name: region_code
-    title: 地域番号
-    description: 1=全国、2-1=三大都市圏、2-2=三大都市圏以外、2-3=南関東圏
+    title:
+      ja: 地域番号
+      en: Area number
+    description:
+      ja: 1=全国、2-1=三大都市圏、2-2=三大都市圏以外、2-3=南関東圏
+      en: 1=nationwide, 2-1=three major metropolitan areas, 2-2=outside the three major metropolitan areas, 2-3=South Kanto area
   - name: region_name
-    title: 地域名
+    title:
+      ja: 地域名
+      en: Area name
   - name: adjustment
-    title: 季節調整の別
-    description: 季節調整 / 原系列
+    title:
+      ja: 季節調整の別
+      en: Seasonal adjustment category
+    description:
+      ja: 季節調整 / 原系列
+      en: Seasonally adjusted / original series
     dimension: categorical
   - name: category
-    title: 用途
-    description: 店舗・オフィス・倉庫・工場・商業地など 10 区分
+    title:
+      ja: 用途
+      en: Use
+    description:
+      ja: 店舗・オフィス・倉庫・工場・商業地など 10 区分
+      en: 10 categories such as stores, offices, warehouses, factories, and commercial land
     dimension: categorical
   - name: period_start
-    title: 対象四半期の初日
-    description: 第1四半期（1〜3月）は1月1日
+    title:
+      ja: 対象四半期の初日
+      en: First day of the target quarter
+    description:
+      ja: 第1四半期（1〜3月）は1月1日
+      en: The 1st quarter (January-March) is January 1
   - name: year
-    title: 年
+    title:
+      ja: 年
+      en: Year
   - name: quarter
-    title: 四半期
-    description: 1〜4。暦年の四半期（第1四半期 = 1〜3月）
+    title:
+      ja: 四半期
+      en: Quarter
+    description:
+      ja: 1〜4。暦年の四半期（第1四半期 = 1〜3月）
+      en: 1-4. Quarter of the calendar year (1st quarter = January-March)
   - name: price_index
-    title: 不動産価格指数
-    description: 2010年平均 = 100
+    title:
+      ja: 不動産価格指数
+      en: Property price index
+    description:
+      ja: 2010年平均 = 100
+      en: 2010 average = 100
   - name: change_basis
-    title: 変化率の比べ方
-    description: 対前期比（季節調整値）/ 対前年同期比（原系列）
+    title:
+      ja: 変化率の比べ方
+      en: How the rate of change is compared
+    description:
+      ja: 対前期比（季節調整値）/ 対前年同期比（原系列）
+      en: Change from the previous period (seasonally adjusted) / change from the same period of the previous year (original series)
   - name: change_rate
-    title: 変化率（%）
-    description: 公表資料の値。系列の最初の期など、比べる期が無いときは NULL
+    title:
+      ja: 変化率（%）
+      en: Rate of change (%)
+    description:
+      ja: 公表資料の値。系列の最初の期など、比べる期が無いときは NULL
+      en: Value in the published material. NULL when there is no period to compare with, such as the first period of the series
   - name: sample_count
-    title: サンプル数
-    description: 指数の算出に使った取引の件数
+    title:
+      ja: サンプル数
+      en: Number of samples
+    description:
+      ja: 指数の算出に使った取引の件数
+      en: Number of transactions used to calculate the index
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
   - name: source_sheet
-    title: 元の Excel のシート名
+    title:
+      ja: 元の Excel のシート名
+      en: Sheet name in the source Excel
   - name: source_row
-    title: 元の Excel の行番号
+    title:
+      ja: 元の Excel の行番号
+      en: Row number in the source Excel

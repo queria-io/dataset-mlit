@@ -39,66 +39,142 @@ topics:
 sources: [nega-inf]
 columns:
   - name: field_code
-    title: 分野コード
-    description: 検索サイトの分野の識別子（kensetugyousya・takuti など）
+    title:
+      ja: 分野コード
+      en: Field code
+    description:
+      ja: 検索サイトの分野の識別子（kensetugyousya・takuti など）
+      en: Identifier of the field on the search site (kensetugyousya, takuti, etc.)
     dimension: categorical
   - name: sector
-    title: 事業分野
-    description: 建設工事（公共事業を含む）・不動産の売買・管理・旅客運送など
+    title:
+      ja: 事業分野
+      en: Business field
+    description:
+      ja: 建設工事（公共事業を含む）・不動産の売買・管理・旅客運送など
+      en: Construction work (including public works), real estate sales and management, passenger transport, etc.
     dimension: categorical
   - name: field
-    title: 事業者の種類
-    description: 建設業者・宅地建物取引業者・指名停止など。指名停止は国土交通省の発注機関による措置
+    title:
+      ja: 事業者の種類
+      en: Operator type
+    description:
+      ja: 建設業者・宅地建物取引業者・指名停止など。指名停止は国土交通省の発注機関による措置
+      en: Construction business operators, real estate brokers, designation suspension, etc. Designation suspension is a measure by ordering agencies of the Ministry of Land, Infrastructure, Transport and Tourism
     dimension: categorical
   - name: record_number
-    title: 分野内の番号
-    description: 検索サイトの分野ごとの通し番号。field_code と組で 1 件を表す
+    title:
+      ja: 分野内の番号
+      en: Number within the field
+    description:
+      ja: 検索サイトの分野ごとの通し番号。field_code と組で 1 件を表す
+      en: Sequential number per field on the search site. Together with field_code identifies one record
   - name: action_date
-    title: 処分等年月日
+    title:
+      ja: 処分等年月日
+      en: Date of disposition, etc.
   - name: authority
-    title: 処分等を行った者
-    description: 地方整備局・運輸局・都道府県など。鉄道事業者など検索サイトに載っていない分野は NULL
+    title:
+      ja: 処分等を行った者
+      en: Authority that issued the disposition, etc.
+    description:
+      ja: 地方整備局・運輸局・都道府県など。鉄道事業者など検索サイトに載っていない分野は NULL
+      en: Regional development bureau, transport bureau, prefecture, etc. NULL for fields not listed on the search site, such as railway operators
   - name: name
-    title: 事業者名
+    title:
+      ja: 事業者名
+      en: Operator name
   - name: legal_entity_number
-    title: 法人番号
-    description: 13桁。検索サイトに載っていない行は NULL
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13桁。検索サイトに載っていない行は NULL
+      en: 13 digits. NULL in rows not listed on the search site
     entity: legal_entity
   - name: license_number
-    title: 許可・登録番号
-    description: 建設業の許可番号や宅地建物取引業者の免許番号など。載っている分野だけ
+    title:
+      ja: 許可・登録番号
+      en: Permit or registration number
+    description:
+      ja: 建設業の許可番号や宅地建物取引業者の免許番号など。載っている分野だけ
+      en: Construction business license number, real estate broker license number, etc. Only for fields where listed
   - name: address
-    title: 所在地
-    description: 本社または主たる営業所。市区町村までの行が多い
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 本社または主たる営業所。市区町村までの行が多い
+      en: Head office or main business office. Many rows go only to the municipality level
   - name: office_name
-    title: 事業場名
-    description: 自動車整備事業者の処分を受けた事業場
+    title:
+      ja: 事業場名
+      en: Workplace name
+    description:
+      ja: 自動車整備事業者の処分を受けた事業場
+      en: Business site of an automobile maintenance business operator that received the disposition
   - name: office_address
-    title: 事業場の所在地
+    title:
+      ja: 事業場の所在地
+      en: Workplace address
   - name: action_type
-    title: 処分等の種類
-    description: 許可取消・営業停止・指示・業務停止・指名停止・行政指導など
+    title:
+      ja: 処分等の種類
+      en: Type of disposition, etc.
+    description:
+      ja: 許可取消・営業停止・指示・業務停止・指名停止・行政指導など
+      en: Permit revocation, business suspension, instruction, operations suspension, designation suspension, administrative guidance, etc.
     dimension: categorical
   - name: action_period
-    title: 処分等の期間
-    description: 停止処分の期間。検索サイトの表記のまま
+    title:
+      ja: 処分等の期間
+      en: Period of the disposition, etc.
+    description:
+      ja: 停止処分の期間。検索サイトの表記のまま
+      en: Period of the suspension disposition. As written on the search site
   - name: legal_basis
-    title: 根拠法令
-    description: 指名停止は措置要領の該当号
+    title:
+      ja: 根拠法令
+      en: Legal basis
+    description:
+      ja: 指名停止は措置要領の該当号
+      en: For designation suspension, the applicable item of the measures guidelines
   - name: licensed_trades
-    title: 許可を受けている建設業の種類
-    description: 建設業者だけ。土・建・大などの略号
+    title:
+      ja: 許可を受けている建設業の種類
+      en: Types of construction business licensed
+    description:
+      ja: 建設業者だけ。土・建・大などの略号
+      en: Construction business operators only. Abbreviations such as "土" (civil engineering), "建" (building), and "大" (carpentry)
   - name: violation_summary
-    title: 違反行為の概要
-    description: 建設業者は「処分の原因となった事実」
+    title:
+      ja: 違反行為の概要
+      en: Summary of violation
+    description:
+      ja: 建設業者は「処分の原因となった事実」
+      en: For construction business operators, "処分の原因となった事実" (facts that led to the disposition)
   - name: action_detail
-    title: 処分の内容
-    description: 建設業者だけ。指示の内容など
+    title:
+      ja: 処分の内容
+      en: Content of the disposition
+    description:
+      ja: 建設業者だけ。指示の内容など
+      en: Construction business operators only. Details of the instruction, etc.
   - name: note
-    title: その他参考となる事項
-    description: 建設業者だけ。報道発表の URL など
+    title:
+      ja: その他参考となる事項
+      en: Other reference matters
+    description:
+      ja: 建設業者だけ。報道発表の URL など
+      en: Construction business operators only. URL of the press release, etc.
   - name: detail_url
-    title: 詳細のページ
-    description: 処分等を行った者の報道発表などへのリンク
+    title:
+      ja: 詳細のページ
+      en: Detail page
+    description:
+      ja: 処分等を行った者の報道発表などへのリンク
+      en: Link to the press release etc. of the party that made the disposition
   - name: source_url
-    title: 検索サイトの概要のページ
+    title:
+      ja: 検索サイトの概要のページ
+      en: Overview page on the search site

@@ -14,42 +14,86 @@ sources:
   - councils
 columns:
   - name: url
-    title: PDF の URL
+    title:
+      ja: PDF の URL
+      en: PDF URL
   - name: page_url
-    title: 掲載ページの URL
-    description: PDF へのリンクがあるページ
+    title:
+      ja: 掲載ページの URL
+      en: URL of the posting page
+    description:
+      ja: PDF へのリンクがあるページ
+      en: Page with the link to the PDF
   - name: council_url
-    title: 会議のページの URL
+    title:
+      ja: 会議のページの URL
+      en: Meeting page URL
   - name: council
-    title: 会議
+    title:
+      ja: 会議
+      en: Meeting
     description: 会議のページの題名
   - name: meeting
-    title: 回
-    description: 「第3回」の形
+    title:
+      ja: 回
+      en: Meeting number
+    description:
+      ja: 「第3回」の形
+      en: In the form "第3回"
   - name: meeting_date
-    title: 開催日
+    title:
+      ja: 開催日
+      en: Meeting date
   - name: label
-    title: 資料番号
-    description: 「資料1」「参考資料2」の形
+    title:
+      ja: 資料番号
+      en: Material number
+    description:
+      ja: 「資料1」「参考資料2」の形
+      en: In the form "資料1" or "参考資料2"
   - name: title
-    title: 題名
-    description: リンクの文字。「本文」のように単独では分からないものには、直前の文字を付ける
+    title:
+      ja: 題名
+      en: Title
+    description:
+      ja: リンクの文字。「本文」のように単独では分からないものには、直前の文字を付ける
+      en: Link text. For text that is unclear on its own, such as "本文", the preceding text is added
   - name: provider
-    title: 作成者の区分
-    description: government（府省）・other（府省以外）・unknown（分からない）
+    title:
+      ja: 作成者の区分
+      en: Author category
+    description:
+      ja: government（府省）・other（府省以外）・unknown（分からない）
+      en: government (ministries and agencies), other (other than ministries and agencies) or unknown (not known)
     dimension: categorical
   - name: sha256
-    title: PDF の sha256
+    title:
+      ja: PDF の sha256
+      en: PDF sha256
   - name: asset_sha256
-    title: PDF の原本
-    description: このデータセットに保存した PDF の sha256。府省が作った資料だけに入る
+    title:
+      ja: PDF の原本
+      en: Original PDF
+    description:
+      ja: このデータセットに保存した PDF の sha256。府省が作った資料だけに入る
+      en: sha256 of the PDF saved in this dataset. Filled only for materials created by ministries and agencies
     asset: true
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: page_count
-    title: ページ数
+    title:
+      ja: ページ数
+      en: Number of pages
   - name: retrieved_at
-    title: 取得日時
+    title:
+      ja: 取得日時
+      en: Retrieval date and time
   - name: is_listed
-    title: 掲載中か
-    description: 直近の取得で、会議のページにリンクがあったか
+    title:
+      ja: 掲載中か
+      en: Whether currently posted
+    description:
+      ja: 直近の取得で、会議のページにリンクがあったか
+      en: Whether the meeting page had a link at the latest retrieval

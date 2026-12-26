@@ -37,94 +37,200 @@ topics:
 sources: [datalink]
 columns:
   - name: bid_id
-    title: 案件 ID
-    description: 局・工事か業務か・部局・案件名・入札日から作った識別子。同じ案件の入札者の行で同じ値になる
+    title:
+      ja: 案件 ID
+      en: Project ID
+    description:
+      ja: 局・工事か業務か・部局・案件名・入札日から作った識別子。同じ案件の入札者の行で同じ値になる
+      en: Identifier built from the bureau, construction or services, department, project name, and bid date. Same value across bidder rows of the same project
   - name: bureau
-    title: 局
-    description: 北海道開発局・東北地方整備局など
+    title:
+      ja: 局
+      en: Bureau
+    description:
+      ja: 北海道開発局・東北地方整備局など
+      en: Hokkaido Regional Development Bureau, Tohoku Regional Development Bureau, etc.
   - name: kind
-    title: 工事・業務
-    description: 「工事」（建設工事）か「業務」（建設コンサルタント業務等）
+    title:
+      ja: 工事・業務
+      en: Construction or services
+    description:
+      ja: 「工事」（建設工事）か「業務」（建設コンサルタント業務等）
+      en: '"工事" (construction work) or "業務" (services such as construction consulting)'
     dimension: categorical
   - name: office
-    title: 部局名
-    description: 発注した事務所など（「関東地方整備局　横浜国道事務所」など）
+    title:
+      ja: 部局名
+      en: Bureau or department name
+    description:
+      ja: 発注した事務所など（「関東地方整備局　横浜国道事務所」など）
+      en: Ordering office, etc. (e.g. "関東地方整備局　横浜国道事務所" (Kanto Regional Development Bureau, Yokohama National Highway Office))
   - name: project_name
-    title: 工事名・業務名
+    title:
+      ja: 工事名・業務名
+      en: Construction or service contract name
   - name: location
-    title: 施工場所
-    description: 東北地方整備局の工事だけ
+    title:
+      ja: 施工場所
+      en: Construction location
+    description:
+      ja: 東北地方整備局の工事だけ
+      en: Only construction work of the Tohoku Regional Development Bureau
   - name: bid_date
-    title: 入札日
+    title:
+      ja: 入札日
+      en: Bid date
   - name: contract_date
-    title: 契約日
+    title:
+      ja: 契約日
+      en: Contract date
   - name: period
-    title: 工期
-    description: 東北地方整備局の工事だけ。元の表記のまま
+    title:
+      ja: 工期
+      en: Construction period
+    description:
+      ja: 東北地方整備局の工事だけ。元の表記のまま
+      en: Only construction work of the Tohoku Regional Development Bureau. As written in the original table
   - name: category
-    title: 工種・業種区分
-    description: 一般土木工事・維持修繕工事・土木関係建設コンサルタント業務・測量など
+    title:
+      ja: 工種・業種区分
+      en: Construction work and industry category
+    description:
+      ja: 一般土木工事・維持修繕工事・土木関係建設コンサルタント業務・測量など
+      en: General civil engineering work, maintenance and repair work, civil engineering construction consulting services, surveying, etc.
     dimension: categorical
   - name: method
-    title: 入札方式
-    description: 一般競争入札・指名競争入札・随意契約など
+    title:
+      ja: 入札方式
+      en: Bidding method
+    description:
+      ja: 一般競争入札・指名競争入札・随意契約など
+      en: General competitive bidding, designated competitive bidding, negotiated contracts, etc.
     dimension: categorical
   - name: overall_evaluation
-    title: 総合評価
-    description: 総合評価落札方式なら true
+    title:
+      ja: 総合評価
+      en: Overall evaluation
+    description:
+      ja: 総合評価落札方式なら true
+      en: true for the comprehensive evaluation bidding method
   - name: bidder_name
-    title: 入札業者名
-    description: 元の表記のまま（「（株）」などの略記を含む）
+    title:
+      ja: 入札業者名
+      en: Bidder name
+    description:
+      ja: 元の表記のまま（「（株）」などの略記を含む）
+      en: As in the original notation (including abbreviations such as "（株）" (Co., Ltd.))
   - name: bidder_address
-    title: 本店住所
-    description: 近畿地方整備局と、東北地方整備局の一部のファイルだけ
+    title:
+      ja: 本店住所
+      en: Head office address
+    description:
+      ja: 近畿地方整備局と、東北地方整備局の一部のファイルだけ
+      en: Only the files of the Kinki Regional Development Bureau and some of the Tohoku Regional Development Bureau
   - name: legal_entity_number
-    title: 法人番号
-    description: 13 桁。四国地方整備局の行だけ
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13 桁。四国地方整備局の行だけ
+      en: 13 digits. Only in rows of the Shikoku Regional Development Bureau
     entity: legal_entity
   - name: planned_price
-    title: 予定価格（税抜き、円）
+    title:
+      ja: 予定価格（税抜き、円）
+      en: Planned price (excluding tax, yen)
   - name: minimum_price
-    title: 調査基準価格（税抜き、円）
+    title:
+      ja: 調査基準価格（税抜き、円）
+      en: Survey base price (excluding tax, yen)
   - name: technical_score
-    title: 技術点
-    description: 工事は基礎点＋加算点、業務は技術点（技術評価点）
+    title:
+      ja: 技術点
+      en: Technical score
+    description:
+      ja: 工事は基礎点＋加算点、業務は技術点（技術評価点）
+      en: Basic points + additional points for construction work; technical points (technical evaluation points) for services
   - name: round1_amount
-    title: 1 回目の入札額（税抜き、円）
+    title:
+      ja: 1 回目の入札額（税抜き、円）
+      en: 1st round bid amount (excluding tax, yen)
   - name: round1_price_score
-    title: 1 回目の価格点
-    description: 業務だけ
+    title:
+      ja: 1 回目の価格点
+      en: 1st round price point
+    description:
+      ja: 業務だけ
+      en: Business only
   - name: round1_score
-    title: 1 回目の評価値
+    title:
+      ja: 1 回目の評価値
+      en: 1st round evaluation value
   - name: round1_status
-    title: 1 回目の状態
-    description: 辞退・無効・予定価格超過など、金額の代わりに書かれた文字
+    title:
+      ja: 1 回目の状態
+      en: 1st round status
+    description:
+      ja: 辞退・無効・予定価格超過など、金額の代わりに書かれた文字
+      en: Text written in place of an amount, such as withdrawal, invalid or exceeding the planned price
   - name: round2_amount
-    title: 2 回目の入札額（税抜き、円）
+    title:
+      ja: 2 回目の入札額（税抜き、円）
+      en: 2nd round bid amount (excluding tax, yen)
   - name: round2_price_score
-    title: 2 回目の価格点
+    title:
+      ja: 2 回目の価格点
+      en: 2nd round price point
   - name: round2_score
-    title: 2 回目の評価値
+    title:
+      ja: 2 回目の評価値
+      en: 2nd round evaluation value
   - name: round2_status
-    title: 2 回目の状態
+    title:
+      ja: 2 回目の状態
+      en: 2nd round status
   - name: round3_amount
-    title: 3 回目の入札額（税抜き、円）
+    title:
+      ja: 3 回目の入札額（税抜き、円）
+      en: 3rd round bid amount (excluding tax, yen)
   - name: round3_price_score
-    title: 3 回目の価格点
+    title:
+      ja: 3 回目の価格点
+      en: 3rd round price point
   - name: round3_score
-    title: 3 回目の評価値
+    title:
+      ja: 3 回目の評価値
+      en: 3rd round evaluation value
   - name: round3_status
-    title: 3 回目の状態
+    title:
+      ja: 3 回目の状態
+      en: 3rd round status
   - name: estimate_amount
-    title: 見積金額（税抜き、円）
-    description: 随意契約（プロポーザル方式を含む）では契約金額
+    title:
+      ja: 見積金額（税抜き、円）
+      en: Estimated amount (excluding tax, yen)
+    description:
+      ja: 随意契約（プロポーザル方式を含む）では契約金額
+      en: Contract amount for negotiated contracts (including the proposal method)
   - name: is_winner
-    title: 落札
-    description: 備考に「落札」か「決定」（プロポーザル方式・随意契約の契約の相手方）とある行は true
+    title:
+      ja: 落札
+      en: Winning bid
+    description:
+      ja: 備考に「落札」か「決定」（プロポーザル方式・随意契約の契約の相手方）とある行は true
+      en: true for rows whose remarks contain "落札" (successful bid) or "決定" (decided; the contracting party in a proposal method or negotiated contract)
   - name: note
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: source_url
-    title: 元のファイルの URL
+    title:
+      ja: 元のファイルの URL
+      en: URL of the source file
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256 と同じ値
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256 と同じ値
+      en: Same value as sha256 in source_files

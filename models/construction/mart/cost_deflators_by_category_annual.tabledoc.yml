@@ -26,32 +26,70 @@ topics:
 sources: [t-other-2_tk_000362]
 columns:
   - name: category_order
-    title: 工事種類の並び順
-    description: 公表資料の列の順（1〜75）。1=建設総合で、括りの下に内訳が続く
+    title:
+      ja: 工事種類の並び順
+      en: Sort order of construction type
+    description:
+      ja: 公表資料の列の順（1〜75）。1=建設総合で、括りの下に内訳が続く
+      en: Column order in the published material (1 to 75). 1 = total construction, with the breakdown following under each grouping
   - name: category
-    title: 工事種類
-    description: 公表資料の見出しの名前。名前だけでは一意にならない
+    title:
+      ja: 工事種類
+      en: Construction type
+    description:
+      ja: 公表資料の見出しの名前。名前だけでは一意にならない
+      en: Heading name in the published material. The name alone is not unique
   - name: category_path
-    title: 工事種類の括り
-    description: 上の括りから「 > 」で連結した文字列。この列で一意
+    title:
+      ja: 工事種類の括り
+      en: Construction type grouping
+    description:
+      ja: 上の括りから「 > 」で連結した文字列。この列で一意
+      en: String joining from the top grouping with " > ". Unique in this column
   - name: parent_category
-    title: 一つ上の括り
-    description: 最上位の建設総合と、構造別・用途別の15系列は NULL
+    title:
+      ja: 一つ上の括り
+      en: Grouping one level up
+    description:
+      ja: 最上位の建設総合と、構造別・用途別の15系列は NULL
+      en: NULL for the top-level total construction and the 15 series by structure and use
   - name: level
-    title: 括りの深さ
-    description: 1=建設総合と構造別・用途別の15系列。内訳ほど大きい
+    title:
+      ja: 括りの深さ
+      en: Grouping depth
+    description:
+      ja: 1=建設総合と構造別・用途別の15系列。内訳ほど大きい
+      en: 1=total construction and 15 series by structure and use. The more detailed the breakdown, the larger
   - name: fiscal_year
-    title: 年度
+    title:
+      ja: 年度
+      en: Fiscal year
   - name: is_provisional
-    title: 暫定値か
-    description: 公表資料で「（暫定）」が付いた年度は true
+    title:
+      ja: 暫定値か
+      en: Whether provisional
+    description:
+      ja: 公表資料で「（暫定）」が付いた年度は true
+      en: true for fiscal years marked "（暫定）" (provisional) in the published material
   - name: deflator
-    title: 建設工事費デフレーター
-    description: 2020年度平均 = 100
+    title:
+      ja: 建設工事費デフレーター
+      en: Construction work cost deflator
+    description:
+      ja: 2020年度平均 = 100
+      en: Fiscal 2020 average = 100
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
   - name: source_sheet
-    title: 元の Excel のシート名
+    title:
+      ja: 元の Excel のシート名
+      en: Sheet name in the source Excel
   - name: source_row
-    title: 元の Excel の行番号
+    title:
+      ja: 元の Excel の行番号
+      en: Row number in the source Excel

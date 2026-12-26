@@ -32,65 +32,135 @@ sources: [toshi_tosiko_tk_000087]
 primary_key: [source_sha256, source_file_name, feature_index]
 columns:
   - name: layer
-    title: 種類のキー
-    description: '配布ファイル名の種類の部分（tkbt・tokuteiyouto・tokureiyouseki・kousoujyukyo・koudoti・koudori・tokuteiyuudou・toshisaisei・bouka・tokuteibou・fuuchichiku・rekifuu・tokuryoku・ryokukachiiki・soubou）'
+    title:
+      ja: 種類のキー
+      en: Kind key
+    description:
+      ja: '配布ファイル名の種類の部分（tkbt・tokuteiyouto・tokureiyouseki・kousoujyukyo・koudoti・koudori・tokuteiyuudou・toshisaisei・bouka・tokuteibou・fuuchichiku・rekifuu・tokuryoku・ryokukachiiki・soubou）'
+      en: Type part of the distributed file name (tkbt, tokuteiyouto, tokureiyouseki, kousoujyukyo, koudoti, koudori, tokuteiyuudou, toshisaisei, bouka, tokuteibou, fuuchichiku, rekifuu, tokuryoku, ryokukachiiki, soubou)
     dimension: categorical
   - name: layer_name
-    title: 種類
-    description: 'データ定義書の項目名（特別用途地区・特定用途制限地域・特例容積率適用地区・高層住居誘導地区・高度地区・高度利用地区・特定用途誘導地区・都市再生特別地区・防火地域・準防火地域・特定防災街区整備地区・風致地区・歴史的風土保存地区・歴史的風土特別保存地区・特別緑地保全地区・緑化地域・航空機騒音障害防止地区・航空機騒音障害防止特別地区）'
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: 'データ定義書の項目名（特別用途地区・特定用途制限地域・特例容積率適用地区・高層住居誘導地区・高度地区・高度利用地区・特定用途誘導地区・都市再生特別地区・防火地域・準防火地域・特定防災街区整備地区・風致地区・歴史的風土保存地区・歴史的風土特別保存地区・特別緑地保全地区・緑化地域・航空機騒音障害防止地区・航空機騒音障害防止特別地区）'
+      en: Item name in the data definition document (special use districts, specified use restriction areas, exceptional floor area ratio districts, high-rise residential promotion districts, height control districts, high-level use districts, specified use promotion districts, special urban renaissance districts, fire prevention districts, quasi-fire prevention districts, specified disaster prevention block improvement districts, scenic districts, historic landscape preservation districts, special historic landscape preservation districts, special green space conservation districts, greening areas, aircraft noise damage prevention districts, special aircraft noise damage prevention districts)
     dimension: categorical
   - name: name
-    title: 名称
-    description: '地区の名称（DistName）。名称を持たない種類は NULL'
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: '地区の名称（DistName）。名称を持たない種類は NULL'
+      en: Name of the district (DistName). NULL for types without a name
   - name: type_name
-    title: 区分
-    description: '特別用途地区は種類の名称（YoutoName、特別工業地区・文教地区など。書かれていない行は NULL）。ほかの種類は DistType・AreaType（防火地域・準防火地域・高度地区など）'
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: '特別用途地区は種類の名称（YoutoName、特別工業地区・文教地区など。書かれていない行は NULL）。ほかの種類は DistType・AreaType（防火地域・準防火地域・高度地区など）'
+      en: For special use districts, the type name (YoutoName, "特別工業地区" (special industrial district), "文教地区" (educational district), etc.; NULL for rows without it). For other types, DistType or AreaType (fire prevention districts, quasi-fire prevention districts, height control districts, etc.)
     dimension: categorical
   - name: type_code
-    title: 区分コード
-    description: '特別用途地区は YoutoCode（0 は NULL）、ほかは DistCode・AreaCode（都市計画データ標準製品仕様書のコード）'
+    title:
+      ja: 区分コード
+      en: Category code
+    description:
+      ja: '特別用途地区は YoutoCode（0 は NULL）、ほかは DistCode・AreaCode（都市計画データ標準製品仕様書のコード）'
+      en: YoutoCode for special use districts (0 is NULL); otherwise DistCode or AreaCode (codes of the Standard Product Specification for urban planning data)
   - name: prefecture_code
-    title: 都道府県コード
-    description: '市区町村コードの上 2 桁'
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: '市区町村コードの上 2 桁'
+      en: First 2 digits of the municipality code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city_code
-    title: 市区町村コード
-    description: '5 桁（Citycode）。指定都市は市のコード'
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: '5 桁（Citycode）。指定都市は市のコード'
+      en: 5 digits (Citycode). The city code for designated cities
     entity: city
   - name: city_and_county
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: initial_date
-    title: 当初の決定日
-    description: '効力を生じる日（当初の決定日）（INDate）。元の表記のまま'
+    title:
+      ja: 当初の決定日
+      en: Initial decision date
+    description:
+      ja: '効力を生じる日（当初の決定日）（INDate）。元の表記のまま'
+      en: Date of taking effect (date of original decision) (INDate). As in the original notation
   - name: final_notice_date
-    title: 最終の告示日
-    description: 'FNDate。元の表記のまま'
+    title:
+      ja: 最終の告示日
+      en: Final public notice date
+    description:
+      ja: 'FNDate。元の表記のまま'
+      en: FNDate. As originally written
   - name: initial_date_type
-    title: 当初の決定日の種類
-    description: 'ValidType。データ定義書では「決定」「廃止」「変更」のいずれか。元の表記のまま'
+    title:
+      ja: 当初の決定日の種類
+      en: Type of initial decision date
+    description:
+      ja: 'ValidType。データ定義書では「決定」「廃止」「変更」のいずれか。元の表記のまま'
+      en: ValidType. In the data definition document, one of "決定" (decided), "廃止" (abolished) or "変更" (changed). As originally written
   - name: decided_by
-    title: 都市計画を定める者
+    title:
+      ja: 都市計画を定める者
+      en: Authority that decides the city plan
     description: 'Custodian'
   - name: initial_notice_number
-    title: 告示番号（当初）
+    title:
+      ja: 告示番号（当初）
+      en: Public notification number (initial)
     description: 'INNumber'
   - name: final_notice_number
-    title: 告示番号（最終）
+    title:
+      ja: 告示番号（最終）
+      en: Public notification number (final)
     description: 'FNNumber'
   - name: geometry
-    title: 形
-    description: 'Polygon・MultiPolygon。CRS: EPSG:6668 (JGD2011)。配布ファイルで形が空の feature は NULL'
+    title:
+      ja: 形
+      en: Shape
+    description:
+      ja: 'Polygon・MultiPolygon。CRS: EPSG:6668 (JGD2011)。配布ファイルで形が空の feature は NULL'
+      en: 'Polygon, MultiPolygon. CRS: EPSG:6668 (JGD2011). NULL for features with empty shapes in the distribution file'
   - name: source_url
-    title: 元のファイルの URL
-    description: '都道府県ごとの GeoJSON の zip'
+    title:
+      ja: 元のファイルの URL
+      en: URL of the source file
+    description:
+      ja: '都道府県ごとの GeoJSON の zip'
+      en: GeoJSON zip per prefecture
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: 'source_files の sha256 と同じ値'
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: 'source_files の sha256 と同じ値'
+      en: Same value as sha256 in source_files
   - name: source_file_name
-    title: zip の中のファイル名
-    description: '<市区町村コード>_<種類のキー>.geojson'
+    title:
+      ja: zip の中のファイル名
+      en: File name inside the zip
+    description:
+      ja: '<市区町村コード>_<種類のキー>.geojson'
+      en: <municipality code>_<type key>.geojson
   - name: feature_index
-    title: ファイルの中の順番
-    description: 'GeoJSON の features の何番目か（1 始まり）'
+    title:
+      ja: ファイルの中の順番
+      en: Order within the file
+    description:
+      ja: 'GeoJSON の features の何番目か（1 始まり）'
+      en: Position in the GeoJSON features (1-based)

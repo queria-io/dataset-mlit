@@ -16,55 +16,117 @@ description:
 sources: [census-r3]
 columns:
   - name: survey_year
-    title: 調査年度
-    description: 令和3年度調査は 2021
+    title:
+      ja: 調査年度
+      en: Survey fiscal year
+    description:
+      ja: 令和3年度調査は 2021
+      en: 2021 for the FY2021 (Reiwa 3) survey
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2桁。配布ファイルの単位
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2桁。配布ファイルの単位
+      en: 2 digits. Unit of the distribution file
     entity: prefecture
   - name: area_code
-    title: 都道府県指定市コード
-    description: 5桁。traffic_census_sections の traffic_area_code と対応する
+    title:
+      ja: 都道府県指定市コード
+      en: Prefecture and designated city code
+    description:
+      ja: 5桁。traffic_census_sections の traffic_area_code と対応する
+      en: 5 digits. Corresponds to traffic_area_code of traffic_census_sections
   - name: survey_unit_id
-    title: 交通量調査単位区間番号
+    title:
+      ja: 交通量調査単位区間番号
+      en: Traffic volume survey unit section number
   - name: road_type_code
-    title: 道路種別コード
+    title:
+      ja: 道路種別コード
+      en: Road class code
   - name: route_number
-    title: 路線番号
+    title:
+      ja: 路線番号
+      en: Route number
   - name: observation_code
-    title: 観測・非観測コード
+    title:
+      ja: 観測・非観測コード
+      en: Observed/not observed code
   - name: observation_type
-    title: 観測・非観測の別
-    description: 観測 / 非観測（推定値）/ データなし（推定不能）
+    title:
+      ja: 観測・非観測の別
+      en: Observed or not observed
+    description:
+      ja: 観測 / 非観測（推定値）/ データなし（推定不能）
+      en: Observed / not observed (estimated value) / no data (cannot be estimated)
   - name: observation_hours_code
-    title: 12時間・24時間観測の別
-    description: 1=12時間観測地点、2=24時間観測地点
+    title:
+      ja: 12時間・24時間観測の別
+      en: 12-hour or 24-hour observation
+    description:
+      ja: 1=12時間観測地点、2=24時間観測地点
+      en: 1=12-hour observation point, 2=24-hour observation point
   - name: observation_date
-    title: 交通量観測年月日
-    description: YYYYMMDD。機械観測で複数日を使った場合は日が 00
+    title:
+      ja: 交通量観測年月日
+      en: Traffic volume observation date
+    description:
+      ja: YYYYMMDD。機械観測で複数日を使った場合は日が 00
+      en: YYYYMMDD. The day is 00 when machine observation used multiple days
   - name: weather
-    title: 天候
-    description: 晴 / 曇 / 雨 / 霧 / 雪 / 不明。機械観測は不明
+    title:
+      ja: 天候
+      en: Weather
+    description:
+      ja: 晴 / 曇 / 雨 / 霧 / 雪 / 不明。機械観測は不明
+      en: '"晴" (clear) / "曇" (cloudy) / "雨" (rain) / "霧" (fog) / "雪" (snow) / "不明" (unknown). Machine observations are "不明"'
     dimension: categorical
   - name: direction
-    title: 上り・下りの別
+    title:
+      ja: 上り・下りの別
+      en: Up or down direction
     dimension: categorical
   - name: vehicle_type
-    title: 車種区分
-    description: 小型車 / 大型車。ナンバープレートの分類番号による
+    title:
+      ja: 車種区分
+      en: Vehicle class
+    description:
+      ja: 小型車 / 大型車。ナンバープレートの分類番号による
+      en: Small vehicles / large vehicles. By the classification number on the license plate
     dimension: categorical
   - name: hour
-    title: 時間帯
-    description: 0〜23。その時刻台の1時間
+    title:
+      ja: 時間帯
+      en: Time of day
+    description:
+      ja: 0〜23。その時刻台の1時間
+      en: 0-23. The one hour of that hour of day
   - name: hour_order
-    title: 観測順
-    description: 7時台を0とした0〜23。調査の1日は7時台に始まり翌6時台に終わる
+    title:
+      ja: 観測順
+      en: Observation order
+    description:
+      ja: 7時台を0とした0〜23。調査の1日は7時台に始まり翌6時台に終わる
+      en: 0-23 with the 7:00 hour as 0. A survey day starts in the 7:00 hour and ends in the 6:00 hour of the next day
   - name: is_daytime_12h
-    title: 昼間12時間に含まれるか
-    description: 7時台〜18時台が true
+    title:
+      ja: 昼間12時間に含まれるか
+      en: Whether included in the daytime 12 hours
+    description:
+      ja: 7時台〜18時台が true
+      en: true for the 7:00 to 18:00 hours
   - name: volume
-    title: 時間帯別自動車類交通量
-    description: 台/時
+    title:
+      ja: 時間帯別自動車類交通量
+      en: Motor vehicle traffic volume by time of day
+    description:
+      ja: 台/時
+      en: vehicles/hour
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files

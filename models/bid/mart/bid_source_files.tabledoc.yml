@@ -22,22 +22,44 @@ topics:
 sources: [datalink]
 columns:
   - name: bureau
-    title: 局
-    description: 北海道開発局・東北地方整備局など
+    title:
+      ja: 局
+      en: Bureau
+    description:
+      ja: 北海道開発局・東北地方整備局など
+      en: Hokkaido Regional Development Bureau, Tohoku Regional Development Bureau, etc.
   - name: source_url
-    title: ファイルの URL
+    title:
+      ja: ファイルの URL
+      en: File URL
   - name: page_url
-    title: 掲載ページの URL
+    title:
+      ja: 掲載ページの URL
+      en: URL of the posting page
   - name: link_text
-    title: リンクの文字
-    description: 掲載ページでファイルに付いていたリンクの文字（「9月契約分建設工事」など）
+    title:
+      ja: リンクの文字
+      en: Link text
+    description:
+      ja: 掲載ページでファイルに付いていたリンクの文字（「9月契約分建設工事」など）
+      en: Text of the link attached to the file on the publishing page (e.g. "9月契約分建設工事" (construction work contracted in September))
   - name: sha256
-    title: 原本
-    description: ファイルの sha256。原本はアセットとして保存している
+    title:
+      ja: 原本
+      en: Original document
+    description:
+      ja: ファイルの sha256。原本はアセットとして保存している
+      en: sha256 of the file. The original is saved as an asset
     asset: true
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: first_seen_at
-    title: 初めて取得した日時
+    title:
+      ja: 初めて取得した日時
+      en: First retrieval date and time
   - name: last_seen_at
-    title: 最後に掲載を確認した日時
+    title:
+      ja: 最後に掲載を確認した日時
+      en: Date and time posting was last confirmed
