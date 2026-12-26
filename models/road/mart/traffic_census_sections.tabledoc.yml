@@ -79,6 +79,7 @@ columns:
     description:
       ja: 5桁。令和3年4月1日時点の標準コードで、指定市は区ごと
       en: 5 digits. Standard code as of April 1, Reiwa 3, with designated cities by ward
+    entity: city
   - name: is_motorway
     title:
       ja: 自動車専用道路
