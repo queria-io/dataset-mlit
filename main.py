@@ -17,7 +17,7 @@
 
 月次の定期実行（GitHub Actions の schedule）では、行政処分・入札結果・会議の資料・白書だけを
 取り直し、dbt もその 4 つのスキーマだけを作り直す。ほかのテーブルは fdl checkout した
-前のバージョンのまま残る。会議の資料と白書だけの取り込みの続きは documents で行う。
+前のバージョンのまま残る。会議の資料と白書だけの取り込みの続きは documents で毎日行う。
 手動実行では、workflow の mode（SYNC_MODE）でも選べる。
 
     python main.py            # すべて
