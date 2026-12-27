@@ -14,54 +14,103 @@ description:
     Source: "Fiscal 2021 Nationwide Road and Street Traffic Census, General Traffic Volume Survey", "Real Estate Price Index", "Number and Floor Area of Real Estate Transactions", "Construction Cost Deflator", "Public Works Design Labor Wage Rates" and "Negative Information Search Site" (Ministry of Land, Infrastructure, Transport and Tourism); "Bid Result Data" of each regional development bureau and the Hokkaido Development Bureau; "White Paper on Land, Infrastructure, Transport and Tourism" (Ministry of Land, Infrastructure, Transport and Tourism); plans and notices of the Ministry of Land, Infrastructure, Transport and Tourism listed by the Administrative Project Review Visualization Site; "City Planning Decision GIS Data" (Ministry of Land, Infrastructure, Transport and Tourism). Processed by Queria.
 image: cover.png
 topics:
-  - 道路交通センサス
-  - 全国道路・街路交通情勢調査
-  - 一般交通量調査
-  - 交通量
-  - 混雑度
-  - 旅行速度
-  - 大型車混入率
-  - 道路
-  - 国道
-  - 都道府県道
-  - 高速道路
-  - 車線数
-  - 沿道
-  - 商圏
-  - 立地
-  - GIS
-  - 不動産価格指数
-  - 住宅価格
-  - 商業用不動産
-  - 不動産取引件数
-  - 建設工事費デフレーター
-  - 建設工事費
-  - 公共工事設計労務単価
-  - 労務単価
-  - 行政処分
-  - ネガティブ情報
-  - 営業停止
-  - 指名停止
-  - 建設業者
-  - 宅地建物取引業者
-  - 入札結果
-  - 落札
-  - 予定価格
-  - 公共工事
-  - 法人番号
-  - 国土交通白書
-  - 白書
-  - 全文検索
-  - 行政事業レビュー
-  - 計画
-  - 通知
-  - 都市計画
-  - 用途地域
-  - 容積率
-  - 建蔽率
-  - 市街化区域
-  - 立地適正化計画
-  - 都市計画道路
+  ja:
+    - 道路交通センサス
+    - 全国道路・街路交通情勢調査
+    - 一般交通量調査
+    - 交通量
+    - 混雑度
+    - 旅行速度
+    - 大型車混入率
+    - 道路
+    - 国道
+    - 都道府県道
+    - 高速道路
+    - 車線数
+    - 沿道
+    - 商圏
+    - 立地
+    - GIS
+    - 不動産価格指数
+    - 住宅価格
+    - 商業用不動産
+    - 不動産取引件数
+    - 建設工事費デフレーター
+    - 建設工事費
+    - 公共工事設計労務単価
+    - 労務単価
+    - 行政処分
+    - ネガティブ情報
+    - 営業停止
+    - 指名停止
+    - 建設業者
+    - 宅地建物取引業者
+    - 入札結果
+    - 落札
+    - 予定価格
+    - 公共工事
+    - 法人番号
+    - 国土交通白書
+    - 白書
+    - 全文検索
+    - 行政事業レビュー
+    - 計画
+    - 通知
+    - 都市計画
+    - 用途地域
+    - 容積率
+    - 建蔽率
+    - 市街化区域
+    - 立地適正化計画
+    - 都市計画道路
+  en:
+    - Road Traffic Census
+    - general traffic volume survey
+    - traffic volume
+    - congestion
+    - travel speed
+    - heavy vehicle share
+    - roads
+    - national highways
+    - prefectural roads
+    - expressways
+    - number of lanes
+    - roadside
+    - trade areas
+    - site selection
+    - GIS
+    - real estate price index
+    - house prices
+    - commercial real estate
+    - number of real estate transactions
+    - construction cost deflator
+    - construction costs
+    - labor unit prices for public works
+    - labor unit prices
+    - administrative actions
+    - negative information
+    - business suspension
+    - suspension from bidding
+    - construction companies
+    - real estate brokers
+    - bid results
+    - contract awards
+    - estimated prices
+    - public works
+    - corporate number
+    - White Paper on Land, Infrastructure, Transport and Tourism
+    - white papers
+    - full-text search
+    - administrative project review
+    - plans
+    - notices
+    - city planning
+    - zoning districts
+    - floor area ratio
+    - building coverage ratio
+    - urbanization promotion areas
+    - location optimization plans
+    - planned city roads
 language: ja
 licenses:
   - JP-PDL-1.0
