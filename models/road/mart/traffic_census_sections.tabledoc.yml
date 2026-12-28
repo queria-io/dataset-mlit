@@ -15,6 +15,7 @@ description:
     - About 30% of the sections nationwide have estimated values without observation (`up_observation_type`, `down_observation_type`).
     - The survey unit of traffic volume is coarser than a basic section, so the same traffic volume is attached to adjacent sections. The number of sections cannot be used to compare the size of traffic volume.
     - General municipal roads are not covered by the survey.
+primary_key: [survey_year, section_id]
 sources: [census-r3]
 columns:
   - name: survey_year

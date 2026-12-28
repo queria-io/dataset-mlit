@@ -19,6 +19,7 @@ topics:
   - 入札結果
   - 原本
   - Excel
+primary_key: [source_url, sha256]
 sources: [datalink]
 columns:
   - name: bureau

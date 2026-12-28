@@ -36,6 +36,7 @@ topics:
   - 自動車整備事業者
   - 法人番号
   - コンプライアンス
+primary_key: [field_code, record_number]
 sources: [nega-inf]
 columns:
   - name: field_code

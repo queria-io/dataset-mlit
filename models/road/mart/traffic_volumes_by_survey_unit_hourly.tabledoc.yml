@@ -13,6 +13,7 @@ description:
 
     - Join to `traffic_census_sections` with `(traffic_area_code, traffic_survey_unit_id) = (area_code, survey_unit_id)`. If you total across sections after the join, rows are counted twice.
     - Use `hour_order` (0 for the 7 o'clock hour) to sort by time.
+primary_key: [survey_year, prefecture_code, area_code, survey_unit_id, road_type_code, route_number, observation_code, direction, vehicle_type, hour_order]
 sources: [census-r3]
 columns:
   - name: survey_year
