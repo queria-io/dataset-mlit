@@ -22,6 +22,7 @@ topics:
   - 商業地
   - 工業地
   - 不動産
+primary_key: [region_code, adjustment, category, period_start]
 sources: [real-estate-price-index]
 columns:
   - name: region_code

@@ -23,6 +23,7 @@ topics:
   - 建築
   - 土木
   - 公共事業
+primary_key: [category_path, fiscal_year]
 sources: [t-other-2_tk_000362]
 columns:
   - name: category_order

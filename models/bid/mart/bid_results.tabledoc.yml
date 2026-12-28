@@ -34,6 +34,7 @@ topics:
   - 北海道開発局
   - 建設業者
   - 法人番号
+primary_key: [bid_id, bidder_name]
 sources: [datalink]
 columns:
   - name: bid_id

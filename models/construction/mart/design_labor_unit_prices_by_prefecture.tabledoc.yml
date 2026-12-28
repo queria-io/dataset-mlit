@@ -26,6 +26,7 @@ topics:
   - 建設業
   - 賃金
   - 交通誘導警備員
+primary_key: [applied_from, prefecture_code, occupation_code]
 sources: [1_6_bt_000217]
 columns:
   - name: applied_from
