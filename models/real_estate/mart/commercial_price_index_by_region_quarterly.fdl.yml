@@ -1,0 +1,116 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: real_estate.commercial_price_index_by_region_quarterly
+title:
+  ja: 不動産価格指数（商業用不動産）
+  en: Real Estate Price Index (commercial real estate)
+description:
+  ja: |-
+    不動産価格指数（商業用不動産）の四半期の値で、2010 年平均を 100 とします。1 行が 1 地域・季節調整の別・用途・四半期で、2008 年第 2 四半期からです。
+
+    - 地域は全国・三大都市圏・三大都市圏以外・南関東圏の 4 区分です。南関東圏は 6 用途だけです
+    - 変化率は季節調整値が前期比、原系列が前年同期比です（`change_basis`）
+  en: |-
+    Quarterly values of the Real Estate Price Index (commercial real estate), with the 2010 average as 100. Each row is one region, seasonal adjustment type, property use, and quarter, starting from the second quarter of 2008.
+
+    - The regions are four: nationwide, the three major metropolitan areas, areas outside the three major metropolitan areas, and the South Kanto area. The South Kanto area has only 6 uses.
+    - The rate of change is quarter over quarter for seasonally adjusted values and year over year for the original series (`change_basis`).
+topics:
+  - 不動産価格指数
+  - 商業用不動産
+  - オフィス
+  - 店舗
+  - 倉庫
+  - 商業地
+  - 工業地
+  - 不動産
+primary_key: [region_code, adjustment, category, period_start]
+sources: [real-estate-price-index]
+columns:
+  - name: region_code
+    title:
+      ja: 地域番号
+      en: Area number
+    description:
+      ja: 1=全国、2-1=三大都市圏、2-2=三大都市圏以外、2-3=南関東圏
+      en: 1=nationwide, 2-1=three major metropolitan areas, 2-2=outside the three major metropolitan areas, 2-3=South Kanto area
+  - name: region_name
+    title:
+      ja: 地域名
+      en: Area name
+  - name: adjustment
+    title:
+      ja: 季節調整の別
+      en: Seasonal adjustment category
+    description:
+      ja: 季節調整 / 原系列
+      en: Seasonally adjusted / original series
+    dimension: categorical
+  - name: category
+    title:
+      ja: 用途
+      en: Use
+    description:
+      ja: 店舗・オフィス・倉庫・工場・商業地など 10 区分
+      en: 10 categories such as stores, offices, warehouses, factories, and commercial land
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 対象四半期の初日
+      en: First day of the target quarter
+    description:
+      ja: 第1四半期（1〜3月）は1月1日
+      en: The 1st quarter (January-March) is January 1
+  - name: year
+    title:
+      ja: 年
+      en: Year
+  - name: quarter
+    title:
+      ja: 四半期
+      en: Quarter
+    description:
+      ja: 1〜4。暦年の四半期（第1四半期 = 1〜3月）
+      en: 1-4. Quarter of the calendar year (1st quarter = January-March)
+  - name: price_index
+    title:
+      ja: 不動産価格指数
+      en: Property price index
+    description:
+      ja: 2010年平均 = 100
+      en: 2010 average = 100
+  - name: change_basis
+    title:
+      ja: 変化率の比べ方
+      en: How the rate of change is compared
+    description:
+      ja: 対前期比（季節調整値）/ 対前年同期比（原系列）
+      en: Change from the previous period (seasonally adjusted) / change from the same period of the previous year (original series)
+  - name: change_rate
+    title:
+      ja: 変化率（%）
+      en: Rate of change (%)
+    description:
+      ja: 公表資料の値。系列の最初の期など、比べる期が無いときは NULL
+      en: Value in the published material. NULL when there is no period to compare with, such as the first period of the series
+  - name: sample_count
+    title:
+      ja: サンプル数
+      en: Number of samples
+    description:
+      ja: 指数の算出に使った取引の件数
+      en: Number of transactions used to calculate the index
+  - name: source_sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
+  - name: source_sheet
+    title:
+      ja: 元の Excel のシート名
+      en: Sheet name in the source Excel
+  - name: source_row
+    title:
+      ja: 元の Excel の行番号
+      en: Row number in the source Excel
