@@ -1,0 +1,44 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: real_estate.source_files
+title:
+  ja: 不動産のテーブルの元にしたファイル
+  en: Source files of the real estate tables
+description:
+  ja: |-
+    real_estate のテーブルの元にした国土交通省の Excel の一覧です。1 行が 1 つのファイルで、同じ URL でも中身が変われば別の行になります。各テーブルの `source_sha256` 列を、このテーブルの `sha256` 列と結合できます。
+  en: |-
+    The Excel files from MLIT that the real_estate tables are built from. Each row is one file. The same URL with different content produces a separate row. Join the `source_sha256` column of each table to the `sha256` column of this table.
+primary_key: [sha256]
+columns:
+  - name: source_url
+    title:
+      ja: 取得した URL
+      en: Retrieved URL
+  - name: page_url
+    title:
+      ja: 掲載されていたページの URL
+      en: URL of the page where it was posted
+  - name: sha256
+    title:
+      ja: ファイルの sha256
+      en: File sha256
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Number of bytes
+  - name: media_type
+    title:
+      ja: メディアタイプ
+      en: Media type
+  - name: retrieved_at
+    title:
+      ja: 取得した日時（UTC）
+      en: Retrieval date and time (UTC)
+  - name: etag
+    title:
+      ja: 取得したときの ETag ヘッダー
+      en: ETag header at retrieval
+  - name: last_modified
+    title:
+      ja: 取得したときの Last-Modified ヘッダー
+      en: Last-Modified header at retrieval

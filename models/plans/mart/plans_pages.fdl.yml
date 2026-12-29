@@ -1,0 +1,52 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: plans.pages
+title:
+  ja: 計画・通知等の PDF のページ
+  en: Pages of plans and notices PDFs
+description:
+  ja: |-
+    plans.documents の PDF の本文をページごとに取り出したテーブルです。1 行が 1 つの PDF の 1 ページです。
+
+    - text は PDF の文字を取り出して NFKC で正規化した値です。段組みの順序や図の中の文字の位置は PDF の描画順のままで、読む順になっていないことがあります
+    - 文字コードの対応表が無いフォントの文字は、Adobe-Japan1 の文字の番号（CID）から文字に戻しています。戻した文字の数が cid_repaired_chars です
+    - スキャンした画像だけの PDF は text が空です
+    - page は PDF の 1 始まりのページ番号です。印刷されたページ番号は page_label にあります（PDF に付いているときだけ）
+  en: |-
+    The text of the PDFs in `plans.documents`, extracted page by page. Each row is one page of one PDF.
+
+    - `text` is the text extracted from the PDF and normalized with NFKC. The order of text columns and of text inside figures follows the drawing order of the PDF, so it may not be the reading order.
+    - Characters in fonts without a character code mapping are restored from Adobe-Japan1 character IDs (CIDs). `cid_repaired_chars` is the number of restored characters.
+    - `text` is empty for PDFs that consist only of scanned images.
+    - `page` is the 1-based page number in the PDF. The printed page number is in `page_label` (only when the PDF has one).
+primary_key: [sha256, page]
+sources: [rssystem]
+columns:
+  - name: sha256
+    title:
+      ja: PDF の sha256
+      en: PDF sha256
+    description:
+      ja: plans.documents の sha256
+      en: sha256 of plans.documents
+  - name: page
+    title:
+      ja: ページ
+      en: Page
+    description:
+      ja: PDF の 1 始まりのページ番号
+      en: 1-based page number of the PDF
+  - name: page_label
+    title:
+      ja: ページラベル
+      en: Page label
+    description:
+      ja: PDF に付いている印刷上のページ番号
+      en: Printed page number on the PDF
+  - name: text
+    title:
+      ja: 本文
+      en: Body text
+  - name: cid_repaired_chars
+    title:
+      ja: CID から戻した文字数
+      en: Number of characters recovered from CID

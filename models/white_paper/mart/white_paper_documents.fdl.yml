@@ -1,0 +1,50 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: white_paper.documents
+title:
+  ja: 国土交通白書の PDF
+  en: "White Paper on Land, Infrastructure, Transport and Tourism: PDFs"
+description:
+  ja: |-
+    国土交通白書の年版ごとの PDF（一括表示の版）の一覧です。1 行が 1 つの PDF で、令和3年版から収録しています。
+
+    - sha256 はファイルの中身の sha256 です。white_paper.pages はこの値で PDF を指します
+    - PDF の実体はこのデータセットに置いていません。source_url から国土交通省のサイトで開けます
+  en: |-
+    A list of the PDFs of each edition of the White Paper on Land, Infrastructure, Transport and Tourism (the single-file edition). Each row is one PDF, starting from the Reiwa 3 (2021) edition.
+
+    - `sha256` is the sha256 of the file content. `white_paper.pages` refers to a PDF by this value.
+    - The PDFs themselves are not stored in this dataset. You can open them on the MLIT website from `source_url`.
+primary_key: [sha256]
+sources: [file000004]
+columns:
+  - name: sha256
+    title:
+      ja: PDF の sha256
+      en: PDF sha256
+  - name: edition
+    title:
+      ja: 年版
+      en: Edition year
+    description:
+      ja: 白書の年版を西暦で表した値。2026 は令和8年版
+      en: White paper edition year expressed in the Western calendar. 2026 is the "令和"8"年版" (Reiwa 8 edition)
+  - name: title
+    title:
+      ja: 題名
+      en: Title
+  - name: source_url
+    title:
+      ja: PDF の URL
+      en: PDF URL
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Number of bytes
+  - name: page_count
+    title:
+      ja: ページ数
+      en: Number of pages
+  - name: retrieved_at
+    title:
+      ja: 取得日時
+      en: Retrieval date and time

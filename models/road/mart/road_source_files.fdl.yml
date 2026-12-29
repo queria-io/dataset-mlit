@@ -1,0 +1,44 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: road.source_files
+title:
+  ja: 道路交通センサスの元にしたファイル
+  en: Source files of the Road Traffic Census
+description:
+  ja: |-
+    road のテーブルの元にした道路交通センサスの CSV（都道府県ごと）と区間形状の GeoJSON タイルの一覧です。1 行が 1 つのファイルで、同じ URL でも中身が変われば別の行になります。`traffic_census_sections` と `traffic_volumes_by_survey_unit_hourly` の `source_sha256` 列を、このテーブルの `sha256` 列と結合できます。区間形状は複数のタイルから作るので、タイルとは結合できません。
+  en: |-
+    The Road Traffic Census CSV files (one per prefecture) and the GeoJSON tiles of section shapes that the road tables are built from. Each row is one file. The same URL with different content produces a separate row. Join `source_sha256` of `traffic_census_sections` and `traffic_volumes_by_survey_unit_hourly` to `sha256`. Section shapes are built from several tiles, so they cannot be joined to a tile.
+primary_key: [sha256]
+columns:
+  - name: source_url
+    title:
+      ja: 取得した URL
+      en: Retrieved URL
+  - name: page_url
+    title:
+      ja: 掲載されていたページの URL
+      en: URL of the page where it was posted
+  - name: sha256
+    title:
+      ja: ファイルの sha256
+      en: File sha256
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Number of bytes
+  - name: media_type
+    title:
+      ja: メディアタイプ
+      en: Media type
+  - name: retrieved_at
+    title:
+      ja: 取得した日時（UTC）
+      en: Retrieval date and time (UTC)
+  - name: etag
+    title:
+      ja: 取得したときの ETag ヘッダー
+      en: ETag header at retrieval
+  - name: last_modified
+    title:
+      ja: 取得したときの Last-Modified ヘッダー
+      en: Last-Modified header at retrieval

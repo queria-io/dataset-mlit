@@ -1,0 +1,155 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: road.traffic_volumes_by_survey_unit_hourly
+title:
+  ja: 道路交通センサス 時間帯別交通量
+  en: 'Road Traffic Census: hourly traffic volume'
+description:
+  ja: '道路交通センサス（令和3年度）の時間帯別交通量です。1 行が 1 調査単位区間・上下・車種・時間帯で、7 時台から翌 6 時台までの 24 時間分です。
+
+
+    - `traffic_census_sections` とは `(traffic_area_code, traffic_survey_unit_id) =
+    (area_code, survey_unit_id)` で結合します。結合後に区間をまたいで合計すると二重に数えます
+
+    - 時刻順の並べ替えは `hour_order`（7 時台が 0）を使います'
+  en: 'Hourly traffic volume from the Road Traffic Census (fiscal 2021). Each row
+    is one survey unit section, direction, vehicle type, and hour, covering 24 hours
+    from the 7 o''clock hour to the 6 o''clock hour of the next day.
+
+
+    - Join to `traffic_census_sections` with `(traffic_area_code, traffic_survey_unit_id)
+    = (area_code, survey_unit_id)`. If you total across sections after the join, rows
+    are counted twice.
+
+    - Use `hour_order` (0 for the 7 o''clock hour) to sort by time.'
+primary_key:
+- survey_year
+- prefecture_code
+- area_code
+- survey_unit_id
+- road_type_code
+- route_number
+- observation_code
+- direction
+- vehicle_type
+- hour_order
+sources:
+- census-r3
+columns:
+- name: survey_year
+  title:
+    ja: 調査年度
+    en: Survey fiscal year
+  description:
+    ja: 令和3年度調査は 2021
+    en: 2021 for the FY2021 (Reiwa 3) survey
+- name: prefecture_code
+  title:
+    ja: 都道府県コード
+    en: Prefecture code
+  description:
+    ja: 2桁。配布ファイルの単位
+    en: 2 digits. Unit of the distribution file
+  entity: jp.prefecture
+- name: area_code
+  title:
+    ja: 都道府県指定市コード
+    en: Prefecture and designated city code
+  description:
+    ja: 5桁。traffic_census_sections の traffic_area_code と対応する
+    en: 5 digits. Corresponds to traffic_area_code of traffic_census_sections
+- name: survey_unit_id
+  title:
+    ja: 交通量調査単位区間番号
+    en: Traffic volume survey unit section number
+- name: road_type_code
+  title:
+    ja: 道路種別コード
+    en: Road class code
+- name: route_number
+  title:
+    ja: 路線番号
+    en: Route number
+- name: observation_code
+  title:
+    ja: 観測・非観測コード
+    en: Observed/not observed code
+- name: observation_type
+  title:
+    ja: 観測・非観測の別
+    en: Observed or not observed
+  description:
+    ja: 観測 / 非観測（推定値）/ データなし（推定不能）
+    en: Observed / not observed (estimated value) / no data (cannot be estimated)
+- name: observation_hours_code
+  title:
+    ja: 12時間・24時間観測の別
+    en: 12-hour or 24-hour observation
+  description:
+    ja: 1=12時間観測地点、2=24時間観測地点
+    en: 1=12-hour observation point, 2=24-hour observation point
+- name: observation_date
+  title:
+    ja: 交通量観測年月日
+    en: Traffic volume observation date
+  description:
+    ja: YYYYMMDD。機械観測で複数日を使った場合は日が 00
+    en: YYYYMMDD. The day is 00 when machine observation used multiple days
+- name: weather
+  title:
+    ja: 天候
+    en: Weather
+  description:
+    ja: 晴 / 曇 / 雨 / 霧 / 雪 / 不明。機械観測は不明
+    en: '"晴" (clear) / "曇" (cloudy) / "雨" (rain) / "霧" (fog) / "雪" (snow) / "不明" (unknown).
+      Machine observations are "不明"'
+  dimension: categorical
+- name: direction
+  title:
+    ja: 上り・下りの別
+    en: Up or down direction
+  dimension: categorical
+- name: vehicle_type
+  title:
+    ja: 車種区分
+    en: Vehicle class
+  description:
+    ja: 小型車 / 大型車。ナンバープレートの分類番号による
+    en: Small vehicles / large vehicles. By the classification number on the license
+      plate
+  dimension: categorical
+- name: hour
+  title:
+    ja: 時間帯
+    en: Time of day
+  description:
+    ja: 0〜23。その時刻台の1時間
+    en: 0-23. The one hour of that hour of day
+- name: hour_order
+  title:
+    ja: 観測順
+    en: Observation order
+  description:
+    ja: 7時台を0とした0〜23。調査の1日は7時台に始まり翌6時台に終わる
+    en: 0-23 with the 7:00 hour as 0. A survey day starts in the 7:00 hour and ends
+      in the 6:00 hour of the next day
+- name: is_daytime_12h
+  title:
+    ja: 昼間12時間に含まれるか
+    en: Whether included in the daytime 12 hours
+  description:
+    ja: 7時台〜18時台が true
+    en: true for the 7:00 to 18:00 hours
+- name: volume
+  title:
+    ja: 時間帯別自動車類交通量
+    en: Motor vehicle traffic volume by time of day
+  description:
+    ja: 台/時
+    en: vehicles/hour
+- name: source_sha256
+  title:
+    ja: 元のファイルの sha256
+    en: sha256 of the source file
+  description:
+    ja: source_files の sha256
+    en: sha256 in source_files
