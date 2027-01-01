@@ -54,7 +54,7 @@ SELECT x, y FROM expanded ORDER BY x, y
 
 def main() -> None:
     result = subprocess.run(
-        ["queria", "sql", QUERY, "--format", "jsonl"],
+        ["uvx", "--from", "queria==0.27.0", "queria", "sql", QUERY, "--format", "jsonl"],
         capture_output=True,
         text=True,
         check=True,
